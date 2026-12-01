@@ -204,7 +204,7 @@ A cool neutral canvas with one decisive blue, and a fixed set of functional hues
 
 ### Primary
 - **Keystroke Blue** (`primary`): the selected or pressed key, the primary button, the brand mark's tile, the focus ring. Paired with **Key Edge Blue** (`edge-primary`) as the solid edge under any blue key or blue CTA.
-- **Pale Key Tint** (`accent` / `accent-foreground`): ghost and outline hover fills, step numbers on the landing page, the "new tab" chip in mode illustrations.
+- **Pale Key Tint** (`accent` / `accent-foreground`): ghost and outline hover fills, the demo's "Opened in a new tab" chip, text selection on the landing page.
 - **Link Blue** (`link`, hover `link-hover`): inline text links. Deeper than primary so body-size links pass contrast.
 
 ### Secondary
@@ -242,12 +242,15 @@ Eight hues (`tile-red`, `tile-amber`, `tile-blue`, `tile-teal`, `tile-slate`, `t
 
 ### Hierarchy
 - **Display** (700, 60px / 64px, −0.035em; 40px / 44px on phones): the landing hero headline only.
-- **Headline** (700, 36px / 42px, −0.03em; 28px / 34px on phones): landing section headings ("How it works" goes to 40/48).
+- **Headline** (700, 36px / 42px, −0.03em; 28px / 34px on phones): landing section headings; the full-width Peek section goes to 44/50 at −0.035em.
 - **Title** (700, 17–18px / 22–24px): card and step titles, the brand name.
 - **Body** (400, 16px / 1.6 on the landing page; 17px / 27px for feature copy; 19px / 29px for the hero sub): reading text, wrapped with `text-wrap: pretty`.
 - **Body UI** (400, 13px / 18px, `text-ui`): the default text size inside the extension.
 - **Key Label** (600, 13px; 700 at 20px for xl keys): the letter on a keycap.
 - **Label** (500, 11px / 16px, `text-2xs`; 10px / 14px `text-3xs` for monograms on compact keys): key name lines, toast chips, legend text.
+
+### Landing page sizes
+Beyond the scale above, the landing page uses 14px (notes, small CTA), 15px (nav, FAQ and trust text), 17px (feature copy, card and FAQ titles), 19px (hero sub) and 20px (keycap labels, demo title).
 
 ### Named Rules
 **The One Family Rule.** Inter is the only typeface, always self-hosted (never Google Fonts, never loaded from another origin). Hierarchy comes from size, weight and tracking.
@@ -258,7 +261,12 @@ Eight hues (`tile-red`, `tile-amber`, `tile-blue`, `tile-teal`, `tile-slate`, `t
 
 Extension pages use the stock Tailwind 4px spacing scale. The Options keymap is a literal keyboard: `KeyboardGrid` with no modifier row, row stagger 0/28/46/74px at lg, 0/20/34/54 compact, 0/10/16/26 sm, in keyboard order `1–0`, `Q–P`, `A–L`, `Z–M`. Step cards sit in a container-query grid (one column, three from `@2xl`). The HUD overlay is a centred panel, max `4xl` wide and ¾ of the viewport high, 160px from the top, with a 4-column tile grid.
 
-The landing page uses a 1200px container with 40px gutters (16px on phones), flex-wrap rows rather than a fixed grid, and a generous 96px vertical rhythm between sections (64px on phones). Feature rows alternate text and framed media. One breakpoint at 640px handles phones.
+The landing page uses a 1200px container with 40px gutters (16px on phones), flex-wrap rows rather than a fixed grid, and a generous 96px vertical rhythm between sections (64px on phones). Sequence: hero with the try-it demo; Peek at full width (heading and copy side by side, the frame under); Assign as an alternating row; Keymap at full width; trust panel; FAQ ("Before you install", which also lists the open modes); closing CTA. The chord is always written "⌥ (Alt)", never a bare ⌥. No eyebrow labels over headings. One breakpoint at 640px handles phones.
+
+**The Real-Size Rule.** A clean frame (1280×800, 1×) is never shown shrunk until its UI is unreadable. The landing page shows a crop of the frame (`.media.crop` with `--x --y --w --h` in frame pixels) at most at its native width, with tighter crops on phones.
+
+### Landing page dark palette
+The landing and privacy pages follow `prefers-color-scheme`. Dark values: background `#14161a`, foreground `#eceef2`, card `#1c1f24`, muted `#181b20`, muted-foreground `#a3a9b8`, foreground-subtle `#c3c8d4`, border `#2c3037`, key border `#3a3f48`, primary `#4d94ff` (edge `#2a6fd6`, foreground `#0a1324`), accent `#1d2a44` / `#8fb6ff`, link `#8fb6ff`, success `#3fb974`. Tile hues stay the same in both themes; in dark, tiles get a 1px `rgba(255,255,255,0.14)` ring so the slate tile keeps its edge. The brand mark keeps light-theme `#0066ff`.
 
 ## Elevation & Depth
 
@@ -275,7 +283,7 @@ Mostly flat, with tonal layering: Desk Grey canvas, white cards with a hairline 
 
 ## Shapes
 
-Soft rounded rectangles throughout, scaled to the object: `sm` 6px for monograms, Kbd and small chips; `md` 8px for buttons and inputs; `lg` 10px for monograms at 32–40px, inputs and the brand mark; `key` 12px for keycaps; `xl` 14px for toasts and media insets; `2xl` 20px for cards, the overlay panel and media frames. Nested radii step down (a 20px frame with 8px padding holds a 14px image). Borders are 1px hairlines; 2px dashed borders mark targets (the "Start here" key, a drop target). Circles appear only as the open dot and landing step numbers.
+Soft rounded rectangles throughout, scaled to the object: `sm` 6px for monograms, Kbd and small chips; `md` 8px for buttons and inputs; `lg` 10px for monograms at 32–40px, inputs and the brand mark; `key` 12px for keycaps; `xl` 14px for toasts and media insets; `2xl` 20px for cards, the overlay panel and media frames. The landing page adds 22px (media and demo frames, 8px padding around a 14px inset) and 28px (the closing band). Nested radii step down (a 20px frame with 8px padding holds a 14px image). Borders are 1px hairlines; 2px dashed borders mark targets (the "Start here" key, a drop target). Circles appear only as the open dot.
 
 ## Components
 
@@ -299,7 +307,7 @@ A square tile with one bold white letter (first letter of the name, else of the 
 - **Outline / Ghost / Secondary:** hover fills with Pale Key Tint.
 - **Inverse, Warning-outline, Destructive-outline, Destructive-ghost:** for toasts, conflict alerts, and Remove/Clear.
 - **Focus:** 3px `ring/50` ring. Disabled: 50% opacity.
-- **Landing CTA:** 52px tall, 12px radius, 16px/600, with the 2px Key Edge Blue edge; presses to `scale(0.97)` with `cubic-bezier(0.23, 1, 0.32, 1)`.
+- **Landing CTA:** 52px tall, 12px radius, 16px/600, with the 2px Key Edge Blue edge; presses to `scale(0.97)` with `cubic-bezier(0.23, 1, 0.32, 1)`. Hovering or focusing the closing CTA presses the ⌥ (Alt) + G keycaps beside it: both sink onto their edges (none under reduced motion).
 
 ### Kbd
 A 20px inline key chip: white, 1px `input` border with a 2px bottom border, 12px/500 Muted Ink. Used for ⌥, S, / and similar hints in running text.
