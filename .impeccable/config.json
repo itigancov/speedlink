@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "inter\",system-ui,sans-serif",
+        "createdAt": "2026-12-01T14:11:34.882Z",
+        "reason": "false positive: DESIGN.md declares SpeedLink Inter, system-ui, sans-serif; the quoted family name trips the match"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-01T14:13:13.346Z",
+        "reason": "sanctioned: PRODUCT.md Brand Commitments pin self-hosted Inter as the only font"
+      }
+    ]
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T13:56:20.812Z",
+  "title": "Design System: SpeedLink",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Keystroke Blue",
+        "canonical": "#0066ff",
+        "oklch": "oklch(56.3% 0.241 260.8)",
+        "tonalRamp": ["#00003a", "#00156a", "#00319e", "#004ed6", "#2375ff", "#5da1ff", "#91caff", "#c2f0ff"]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "On Blue",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": ["#0b0b0b", "#242424", "#404040", "#5d5d5d", "#808080", "#a4a4a4", "#cacaca", "#eeeeee"]
+      },
+      "edge-primary": {
+        "role": "primary",
+        "displayName": "Key Edge Blue",
+        "canonical": "#0047b3",
+        "oklch": "oklch(43.6% 0.182 260.5)",
+        "tonalRamp": ["#00052f", "#001e59", "#0a3a88", "#1e57b9", "#3f7ce4", "#6fa4fd", "#a0cbff", "#cdf0ff"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Pale Key Tint",
+        "canonical": "#e5eeff",
+        "oklch": "oklch(94.7% 0.025 263.3)",
+        "tonalRamp": ["#090b10", "#20242c", "#3a404a", "#575e6b", "#79808f", "#9ea5b1", "#c5cbd5", "#eaeff7"]
+      },
+      "accent-foreground": {
+        "role": "primary",
+        "displayName": "Pale Key Ink",
+        "canonical": "#0050cc",
+        "oklch": "oklch(47.6% 0.204 260.8)",
+        "tonalRamp": ["#000233", "#001b60", "#013790", "#1354c3", "#377aef", "#69a3ff", "#9bcbff", "#c9f0ff"]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "canonical": "#0050cc",
+        "oklch": "oklch(47.6% 0.204 260.8)",
+        "tonalRamp": ["#000233", "#001b60", "#013790", "#1354c3", "#377aef", "#69a3ff", "#9bcbff", "#c9f0ff"]
+      },
+      "link-hover": {
+        "role": "primary",
+        "displayName": "Link Blue Deep",
+        "canonical": "#003a99",
+        "oklch": "oklch(38.5% 0.164 260.8)",
+        "tonalRamp": ["#00062b", "#031f54", "#143b81", "#2759b0", "#487ddb", "#76a4f5", "#a5ccff", "#d1f0ff"]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Desk Grey",
+        "canonical": "#f3f4f7",
+        "oklch": "oklch(96.7% 0.004 271.4)",
+        "tonalRamp": ["#0b0b0c", "#232425", "#3f4041", "#5d5d60", "#7f8083", "#a4a4a7", "#cacacc", "#eeeef0"]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#1a1c1e",
+        "oklch": "oklch(22.5% 0.005 248.0)",
+        "tonalRamp": ["#0a0b0c", "#232425", "#3e4042", "#5c5e60", "#7e8083", "#a3a5a7", "#c9cbcc", "#edeff0"]
+      },
+      "foreground-subtle": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#3e4250",
+        "oklch": "oklch(38.1% 0.024 272.7)",
+        "tonalRamp": ["#090b10", "#21242c", "#3c3f4a", "#595d6b", "#7b808e", "#a0a4b1", "#c7cad5", "#eceef7"]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Key White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": ["#0b0b0b", "#242424", "#404040", "#5d5d5d", "#808080", "#a4a4a4", "#cacaca", "#eeeeee"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Surface",
+        "canonical": "#f7f8fa",
+        "oklch": "oklch(97.9% 0.003 264.5)",
+        "tonalRamp": ["#0b0b0c", "#242425", "#3f4041", "#5d5e5f", "#7f8082", "#a4a4a6", "#cacacc", "#eeeeef"]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5b6070",
+        "oklch": "oklch(49.1% 0.026 271.7)",
+        "tonalRamp": ["#090b11", "#21242c", "#3c3f4b", "#595d6c", "#7b808f", "#a0a4b2", "#c6cad6", "#ebeef7"]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Grey",
+        "canonical": "#e6e8ed",
+        "oklch": "oklch(93.1% 0.007 268.5)",
+        "tonalRamp": ["#0a0b0d", "#232426", "#3e4043", "#5c5d61", "#7e8084", "#a3a4a8", "#c9cacd", "#edeef1"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e1e3e9",
+        "oklch": "oklch(91.6% 0.008 271.3)",
+        "tonalRamp": ["#0a0b0d", "#232427", "#3e4043", "#5c5d62", "#7e8085", "#a3a4a9", "#c9cace", "#edeef1"]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Hairline Faint",
+        "canonical": "#edeef2",
+        "oklch": "oklch(94.9% 0.005 275.0)",
+        "tonalRamp": ["#0b0b0c", "#232426", "#3f4042", "#5d5d60", "#7f8083", "#a4a4a7", "#cacacd", "#eeeef0"]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#c9cdd8",
+        "oklch": "oklch(84.9% 0.016 270.0)",
+        "tonalRamp": ["#0a0b0e", "#222429", "#3d4046", "#5a5d66", "#7d8089", "#a1a4ad", "#c8cad1", "#eceef4"]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Key Edge Grey",
+        "canonical": "#d5d8e0",
+        "oklch": "oklch(88.2% 0.011 269.5)",
+        "tonalRamp": ["#0a0b0e", "#232428", "#3e4045", "#5b5d64", "#7d8087", "#a2a4aa", "#c8cacf", "#edeef2"]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Open-Now Green",
+        "canonical": "#1f9d55",
+        "oklch": "oklch(61.4% 0.150 152.3)",
+        "tonalRamp": ["#001200", "#003009", "#00501e", "#007234", "#289755", "#67ba80", "#9cddad", "#cbfdd7"]
+      },
+      "success-foreground": {
+        "role": "secondary",
+        "displayName": "Open-Now Ink",
+        "canonical": "#17763f",
+        "oklch": "oklch(49.9% 0.121 152.3)",
+        "tonalRamp": ["#001101", "#002e10", "#064d26", "#1e6f3d", "#44935e", "#76b688", "#a6d9b3", "#d2fadc"]
+      },
+      "success-tile": {
+        "role": "secondary",
+        "displayName": "Open-Now Tint",
+        "canonical": "#f2faf5",
+        "oklch": "oklch(97.8% 0.011 158.9)",
+        "tonalRamp": ["#090c0a", "#212523", "#3c413e", "#595f5c", "#7b827e", "#a0a6a3", "#c7ccc9", "#ecefed"]
+      },
+      "success-border": {
+        "role": "secondary",
+        "displayName": "Open-Now Border",
+        "canonical": "#bfe3cc",
+        "oklch": "oklch(88.4% 0.049 157.2)",
+        "tonalRamp": ["#040e07", "#17291e", "#2f4638", "#496554", "#6a8975", "#92ac9b", "#bbd1c3", "#e2f4e8"]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Drag Amber Tint",
+        "canonical": "#fff4e8",
+        "oklch": "oklch(97.3% 0.020 70.0)",
+        "tonalRamp": ["#0e0a07", "#28231e", "#453e37", "#645c53", "#887f75", "#aba39a", "#d0c9c2", "#f3ede8"]
+      },
+      "warning-border": {
+        "role": "secondary",
+        "displayName": "Drag Amber Border",
+        "canonical": "#f2c998",
+        "oklch": "oklch(86.0% 0.079 71.5)",
+        "tonalRamp": ["#150800", "#331f05", "#543a18", "#77572d", "#9c794e", "#bd9f7a", "#dfc6a8", "#ffebd4"]
+      },
+      "warning-foreground": {
+        "role": "secondary",
+        "displayName": "Drag Amber Ink",
+        "canonical": "#7a4100",
+        "oklch": "oklch(43.7% 0.103 59.3)",
+        "tonalRamp": ["#190500", "#3a1b00", "#5e340b", "#844f1f", "#ab7142", "#cb9971", "#ebc1a1", "#ffe7ce"]
+      },
+      "warning-button": {
+        "role": "secondary",
+        "displayName": "Drag Amber Button",
+        "canonical": "#e0b47f",
+        "oklch": "oklch(79.7% 0.086 71.3)",
+        "tonalRamp": ["#160700", "#341f02", "#553913", "#795627", "#9e7848", "#bf9e76", "#e1c5a5", "#ffebd1"]
+      },
+      "warning-drag": {
+        "role": "secondary",
+        "displayName": "Drag Amber",
+        "canonical": "#d98a2b",
+        "oklch": "oklch(70.0% 0.141 65.6)",
+        "tonalRamp": ["#1d0300", "#3f1700", "#653000", "#8d4a00", "#b46d08", "#d49656", "#f3bf8d", "#ffe6bf"]
+      },
+      "highlight": {
+        "role": "tertiary",
+        "displayName": "Quiet Violet Tint",
+        "canonical": "#f1ecf6",
+        "oklch": "oklch(95.0% 0.014 308.3)",
+        "tonalRamp": ["#0c0a0d", "#252327", "#413e44", "#605c63", "#827e86", "#a6a3aa", "#ccc9cf", "#f0edf2"]
+      },
+      "highlight-foreground": {
+        "role": "tertiary",
+        "displayName": "Quiet Violet Ink",
+        "canonical": "#6a5480",
+        "oklch": "oklch(48.6% 0.073 306.7)",
+        "tonalRamp": ["#0f0717", "#2a1e35", "#473857", "#67547b", "#8b76a1", "#ae9cc1", "#d2c3e3", "#f4e9ff"]
+      },
+      "highlight-border": {
+        "role": "tertiary",
+        "displayName": "Quiet Violet Border",
+        "canonical": "#d8cbe4",
+        "oklch": "oklch(86.0% 0.037 308.8)",
+        "tonalRamp": ["#0d0911", "#27212d", "#443c4b", "#63596c", "#867b90", "#aaa0b3", "#cfc7d6", "#f2ebf8"]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Destructive Brick",
+        "canonical": "#a2271f",
+        "oklch": "oklch(47.1% 0.161 28.6)",
+        "tonalRamp": ["#230000", "#490403", "#731b15", "#a03329", "#ca564a", "#e88477", "#ffb2a5", "#ffdcd1"]
+      },
+      "inverse": {
+        "role": "neutral",
+        "displayName": "Inverse",
+        "canonical": "#1a1c1e",
+        "oklch": "oklch(22.5% 0.005 248.0)",
+        "tonalRamp": ["#0a0b0c", "#232425", "#3e4042", "#5c5e60", "#7e8083", "#a3a5a7", "#c9cbcc", "#edeff0"]
+      },
+      "inverse-foreground": {
+        "role": "neutral",
+        "displayName": "On Inverse",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": ["#0b0b0b", "#242424", "#404040", "#5d5d5d", "#808080", "#a4a4a4", "#cacaca", "#eeeeee"]
+      },
+      "inverse-link": {
+        "role": "neutral",
+        "displayName": "Inverse Link",
+        "canonical": "#8fb6ff",
+        "oklch": "oklch(77.6% 0.113 262.4)",
+        "tonalRamp": ["#020922", "#102246", "#263e6d", "#3d5c97", "#5d7fc0", "#87a5dd", "#b2cbfa", "#dbefff"]
+      },
+      "tile-red": {
+        "role": "tile",
+        "displayName": "Tile Red",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": ["#250000", "#4d0000", "#78120d", "#a62921", "#d14f42", "#ef8071", "#ffafa1", "#ffd9ce"]
+      },
+      "tile-amber": {
+        "role": "tile",
+        "displayName": "Tile Amber",
+        "canonical": "#a2540a",
+        "oklch": "oklch(53.0% 0.127 55.1)",
+        "tonalRamp": ["#1d0200", "#3f1600", "#652e00", "#8e4806", "#b66b32", "#d59467", "#f4bd99", "#ffe5c8"]
+      },
+      "tile-blue": {
+        "role": "tile",
+        "displayName": "Tile Blue",
+        "canonical": "#1a56db",
+        "oklch": "oklch(50.5% 0.212 262.9)",
+        "tonalRamp": ["#000135", "#001962", "#0a3493", "#1c51c8", "#3c77f4", "#6ca1ff", "#9ccaff", "#caefff"]
+      },
+      "tile-teal": {
+        "role": "tile",
+        "displayName": "Tile Teal",
+        "canonical": "#0e6e8c",
+        "oklch": "oklch(50.2% 0.092 226.1)",
+        "tonalRamp": ["#000e19", "#002939", "#00475c", "#176782", "#3f8ba8", "#72aec7", "#a3d3e8", "#d0f5ff"]
+      },
+      "tile-slate": {
+        "role": "tile",
+        "displayName": "Tile Slate",
+        "canonical": "#3e4250",
+        "oklch": "oklch(38.1% 0.024 272.7)",
+        "tonalRamp": ["#090b10", "#21242c", "#3c3f4a", "#595d6b", "#7b808e", "#a0a4b1", "#c7cad5", "#eceef7"]
+      },
+      "tile-purple": {
+        "role": "tile",
+        "displayName": "Tile Purple",
+        "canonical": "#7a3eb1",
+        "oklch": "oklch(49.6% 0.177 304.7)",
+        "tonalRamp": ["#140027", "#310e4d", "#512578", "#733ea5", "#9762ce", "#b88dea", "#dbb8ff", "#fbe1ff"]
+      },
+      "tile-indigo": {
+        "role": "tile",
+        "displayName": "Tile Indigo",
+        "canonical": "#4b55c4",
+        "oklch": "oklch(50.5% 0.171 274.6)",
+        "tonalRamp": ["#05032d", "#181a56", "#2e3483", "#4650b3", "#6674de", "#8c9df8", "#b5c5ff", "#ddebff"]
+      },
+      "tile-green": {
+        "role": "tile",
+        "displayName": "Tile Green",
+        "canonical": "#0b7a53",
+        "oklch": "oklch(51.3% 0.110 161.9)",
+        "tonalRamp": ["#001105", "#002e19", "#004d31", "#116f4c", "#3c936d", "#71b694", "#a3d9bd", "#d0fae4"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only; 40/44 on phones."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section headings; 28/34 on phones."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and step titles, brand name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Landing reading text."
+      },
+      "body-ui": {
+        "displayName": "Body UI",
+        "purpose": "Default text inside the extension (text-ui)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Key name lines, toast chips, legends (text-2xs)."
+      },
+      "key-label": {
+        "displayName": "Key Label",
+        "purpose": "The letter on a keycap."
+      }
+    },
+    "shadows": [
+      {
+        "name": "key-edge",
+        "value": "0 2px 0 var(--border)",
+        "purpose": "Solid bottom edge under every keycap; colour follows state (input, primary/20, edge-primary)."
+      },
+      {
+        "name": "key-edge-landing",
+        "value": "0 3px 0 var(--key-border)",
+        "purpose": "The same edge at landing-page scale; 2px under the CTA."
+      },
+      {
+        "name": "selection-ring",
+        "value": "0 0 0 4px rgba(0,102,255,0.18)",
+        "purpose": "Around the selected or just-pressed key."
+      },
+      {
+        "name": "floating",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Overlay panel and page toast (shadow-lg)."
+      },
+      {
+        "name": "media-frame",
+        "value": "0 1px 2px rgba(26,28,30,0.06), 0 32px 64px -24px rgba(26,28,30,0.28)",
+        "purpose": "Landing screenshots and the try-it demo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dialog-in",
+        "value": "150ms ease-out, opacity 0→1, scale 0.95→1",
+        "purpose": "Options key editor dialog."
+      },
+      {
+        "name": "fade-in",
+        "value": "150ms ease-out",
+        "purpose": "Scrims."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Landing CTA press and hero entrance."
+      },
+      {
+        "name": "hero-rise",
+        "value": "500ms, translateY(8px)→0, staggered 50/90/160ms; fade only under reduced motion",
+        "purpose": "Landing hero entrance, once; nothing below the fold animates."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "step-cards-3col",
+        "value": "@2xl container (672px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action on an extension surface.",
+      "html": "<button class=\"ds-btn-primary\">Open keymap</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:8px;background:#0066ff;color:#fff;font:500 14px/1 \"SpeedLink Inter\",system-ui,sans-serif;cursor:pointer;transition:background-color 150ms ease}.ds-btn-primary:hover{background:rgba(0,102,255,.9)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(0,102,255,.5)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions; hover fills with the pale key tint.",
+      "html": "<button class=\"ds-btn-outline\">Show keyboard</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid #e1e3e9;border-radius:8px;background:#f3f4f7;color:#1a1c1e;font:500 14px/1 \"SpeedLink Inter\",system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;transition:background-color 150ms ease,color 150ms ease}.ds-btn-outline:hover{background:#e5eeff;color:#0050cc}.ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(0,102,255,.5)}"
+    },
+    {
+      "name": "Landing CTA",
+      "kind": "button",
+      "refersTo": "button-cta-landing",
+      "description": "Add to Chrome: a big blue key with a solid edge that presses in.",
+      "html": "<a class=\"ds-cta\" href=\"#\">Add to Chrome</a>",
+      "css": ".ds-cta{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:12px;background:#0066ff;color:#fff;font:600 16px/1 \"SpeedLink Inter\",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 0 #0047b3;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}.ds-cta:hover{background:#0057d9}.ds-cta:active{transform:scale(.97)}.ds-cta:focus-visible{outline:2px solid #0066ff;outline-offset:3px}"
+    },
+    {
+      "name": "Keycap",
+      "kind": "custom",
+      "refersTo": "keycap-assigned",
+      "description": "The signature object: free, assigned (with monogram and name) and selected keys, lg size.",
+      "html": "<div class=\"ds-keys\"><button class=\"ds-key\">Q</button><button class=\"ds-key ds-key-assigned\"><span class=\"ds-key-top\"><span>G</span><span class=\"ds-mono\" style=\"background:#a2540a\">G</span></span><span class=\"ds-key-name\">GitHub</span><span class=\"ds-key-dot\"></span></button><button class=\"ds-key ds-key-selected\"><span class=\"ds-key-top\"><span>M</span><span class=\"ds-mono ds-mono-ring\" style=\"background:#b3261e\">G</span></span><span class=\"ds-key-name\">Gmail</span></button></div>",
+      "css": ".ds-keys{display:flex;gap:10px;padding:8px}.ds-key{position:relative;display:inline-flex;flex-direction:column;justify-content:space-between;width:76px;height:64px;padding:6px 8px;border:1px solid #d5d8e0;border-radius:12px;background:#fff;color:#5b6070;box-shadow:0 2px 0 #d5d8e0;font:600 13px/18px \"SpeedLink Inter\",system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color 150ms ease}.ds-key:hover{border-color:rgba(0,102,255,.4)}.ds-key:focus-visible{outline:2px solid #0066ff;outline-offset:2px}.ds-key-assigned{background:rgba(0,102,255,.07);border-color:rgba(0,102,255,.2);box-shadow:0 2px 0 rgba(0,102,255,.2);color:#1a1c1e}.ds-key-selected{background:#0066ff;border-color:#0066ff;color:#fff;box-shadow:0 2px 0 #0047b3,0 0 0 4px rgba(0,102,255,.18)}.ds-key-top{display:flex;justify-content:space-between;align-items:flex-start}.ds-mono{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#fff;font:700 11px/1 \"SpeedLink Inter\",system-ui,sans-serif}.ds-mono-ring{box-shadow:0 0 0 1px #fff}.ds-key-name{font:500 11px/16px \"SpeedLink Inter\",system-ui,sans-serif;color:#3e4250;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-key-selected .ds-key-name{color:#fff}.ds-key-dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Monogram",
+      "kind": "custom",
+      "refersTo": "monogram",
+      "description": "A site as a white letter on its hashed hue; the only site icon.",
+      "html": "<div class=\"ds-monos\"><span class=\"ds-m\" style=\"background:#b3261e\">M</span><span class=\"ds-m\" style=\"background:#a2540a\">G</span><span class=\"ds-m\" style=\"background:#1a56db\">N</span><span class=\"ds-m\" style=\"background:#0e6e8c\">T</span><span class=\"ds-m\" style=\"background:#3e4250\">F</span><span class=\"ds-m\" style=\"background:#7a3eb1\">P</span><span class=\"ds-m\" style=\"background:#4b55c4\">L</span><span class=\"ds-m\" style=\"background:#0b7a53\">C</span></div>",
+      "css": ".ds-monos{display:flex;gap:8px}.ds-m{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:#fff;font:700 15px/1 \"SpeedLink Inter\",system-ui,sans-serif}"
+    },
+    {
+      "name": "Kbd",
+      "kind": "chip",
+      "refersTo": "kbd",
+      "description": "Inline key chip for ⌥, S, / in running text.",
+      "html": "<span class=\"ds-kbd-row\">Press <kbd class=\"ds-kbd\">⌥</kbd> <kbd class=\"ds-kbd\">S</kbd> to pin</span>",
+      "css": ".ds-kbd-row{font:400 13px/18px \"SpeedLink Inter\",system-ui,sans-serif;color:#1a1c1e}.ds-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border:1px solid #d5d8e0;border-bottom-width:2px;border-radius:6px;background:#fff;color:#5b6070;font:500 12px/1 \"SpeedLink Inter\",system-ui,sans-serif}"
+    },
+    {
+      "name": "Filter Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The pinned overlay filter and Options search.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search shortcuts\" />",
+      "css": ".ds-input{height:40px;width:280px;padding:0 12px;border:1px solid #d5d8e0;border-radius:10px;background:#fff;color:#1a1c1e;font:400 13px/18px \"SpeedLink Inter\",system-ui,sans-serif;outline:none}.ds-input::placeholder{color:#5b6070}.ds-input:focus-visible{outline:2px solid #0066ff}"
+    },
+    {
+      "name": "Page Toast",
+      "kind": "custom",
+      "refersTo": "page-toast",
+      "description": "Dark pill on the host page: key chip, monogram, message, Undo.",
+      "html": "<div class=\"ds-toast\"><span class=\"ds-chip\">⌥G</span><span class=\"ds-mono\" style=\"background:#a2540a\">G</span><span class=\"ds-msg\">Saved GitHub on ⌥G</span><button class=\"ds-undo\">Undo</button></div>",
+      "css": ".ds-toast{display:flex;align-items:center;gap:12px;max-width:512px;padding:10px 12px;border-radius:14px;background:#1a1c1e;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);font:400 13px/18px \"SpeedLink Inter\",system-ui,sans-serif}.ds-chip{padding:2px 6px;border-radius:8px;background:#0066ff;color:#fff;font:600 11px/16px \"SpeedLink Inter\",system-ui,sans-serif}.ds-mono{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#fff;font:700 11px/1 \"SpeedLink Inter\",system-ui,sans-serif}.ds-msg{flex:1;color:#fff}.ds-undo{border:0;background:none;padding:0;color:#8fb6ff;font:600 13px/18px \"SpeedLink Inter\",system-ui,sans-serif;cursor:pointer}.ds-undo:hover{text-decoration:underline}.ds-undo:focus-visible{outline:2px solid #8fb6ff}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White container on the grey canvas, hairline border, no shadow at rest.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-t\">Smart switch</h3><p class=\"ds-card-p\">Jumps to the tab if it’s open, otherwise opens a new one.</p></div>",
+      "css": ".ds-card{max-width:260px;padding:20px;border:1px solid #e1e3e9;border-radius:20px;background:#fff;font-family:\"SpeedLink Inter\",system-ui,sans-serif}.ds-card-t{margin:0 0 8px;font-size:17px;line-height:22px;font-weight:700;color:#1a1c1e}.ds-card-p{margin:0;font-size:14px;line-height:21px;color:#5b6070}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Keycap",
+    "overview": "Everything in SpeedLink is drawn from one physical object: a key on a keyboard. A keycap is a white or lightly tinted rounded square with a solid edge underneath it, a label in the top-left corner, and, when it holds a site, a small coloured monogram tile like a sticker on the key. The Options page lays these out as a real staggered keyboard; the overlay, the popup picker, the toasts, the landing page and the Store images all reuse the same keycap. When the user learns the shape on one surface, they recognise it on all of them.\n\nThe character is tactile, calm and precise. Calm: a cool near-white canvas, quiet grey-blue neutrals, and one saturated blue that marks the key that matters right now. Tactile: keys and the landing CTA carry a 2–3px bottom edge in a darker shade, so they read as pressable objects rather than flat rectangles. Precise: every size snaps to a token, every surface shares one `tokens.css`, and the type is a single family, Inter, at a small, tight scale. Colour beyond blue is functional: eight site hues on monogram tiles, green for \"open now\", amber for drag/drop and warnings, violet for highlights.\n\nDensity follows the surface. Extension UI (Options, Popup, HUD) is compact, at 13px body. The landing page is spacious, at 16px body with 96px section rhythm. The HUD lives on other people's pages and must look self-contained: its own card, scrim and shadow, never borrowing the host page's styles.",
+    "keyCharacteristics": [
+      "Keycaps with a solid bottom edge are the signature shape, at five sizes from 76×64 to 28×26.",
+      "One blue (`primary`) carries selection, the primary action, focus and the brand mark; it never decorates.",
+      "Sites are monogram tiles: one white letter on a hue hashed from the site. No favicons anywhere.",
+      "Light canvas, white cards, hairline borders; shadows only where something floats over the page.",
+      "Inter only, self-hosted, tight negative tracking on headlines."
+    ],
+    "rules": [
+      {
+        "name": "The Blue Means Act Rule",
+        "body": "Primary blue marks only the selected or pressed key, the primary action, the brand mark and focus. It never fills decoration, backgrounds or illustrations; tints (`primary/4`–`/20`) carry the quieter assigned and hover states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pinned Palette Rule",
+        "body": "Tile hues and their hash order are pinned by tests. Changing either reshuffles every user's colours and needs an ADR.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Means Open Rule",
+        "body": "Success green is reserved for \"this site is open in a tab\". It is never a generic \"positive\" colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Inter is the only typeface, always self-hosted (never Google Fonts, never loaded from another origin). Hierarchy comes from size, weight and tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Token Size Rule",
+        "body": "Extension text uses only the Tailwind scale plus `3xs` 10, `2xs` 11, `ui` 13, `md` 15. Arbitrary sizes are off-limits.",
+        "section": "typography"
+      },
+      {
+        "name": "The Solid Edge Rule",
+        "body": "A key's depth is a hard, unblurred bottom edge, never a soft drop shadow. Soft shadows belong only to things floating over another page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw any key, shortcut or chord with the keycap shape and its solid bottom edge, at one of the five KeyCap sizes.",
+      "**Do** represent every site as a Monogram tile coloured by `tileHue`; take the hue from the domain function, never pick one by hand.",
+      "**Do** snap every value to `src/assets/tokens.css` and the Tailwind scale; merge classes with `cn` from `@/lib/cn`.",
+      "**Do** keep HUD UI inline and self-contained in its shadow root: our own `div role=\"dialog\"`, cmdk inline, `PageToast`.",
+      "**Do** show ⌥ / Alt through the platform-labels helper, and on the landing page as \"⌥ (Alt)\".",
+      "**Do** use real captures of the build (`site/media/`, `store/`) for product imagery."
+    ],
+    "donts": [
+      "**Don't** use favicons anywhere; the monogram tile is the only site icon.",
+      "**Don't** use arbitrary values like `w-[37px]`; snap to the nearest token.",
+      "**Don't** use Keystroke Blue as decoration, or green for anything but \"open now\".",
+      "**Don't** put soft drop shadows on keys or cards at rest; keys get a solid edge, cards get a hairline.",
+      "**Don't** load fonts or anything else from another origin, on the landing page or in the HUD.",
+      "**Don't** use Sonner, Radix portals, dialogs, popovers or focus traps in the HUD.",
+      "**Don't** add a dark theme to extension surfaces without a spec change; dark currently exists only on the landing and privacy pages (`site/`)."
+    ]
+  }
+}
