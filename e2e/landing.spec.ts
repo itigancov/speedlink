@@ -193,12 +193,37 @@ test.describe('the try-it demo', () => {
     await expect(activeTab(page)).toHaveText('Field Notes');
   });
 
+  test('a key on the tab you are on says so, so the press is announced', async ({ page }) => {
+    await visit(page);
+    await key(page, 'G').click();
+    await key(page, 'G').click();
+    await expect(activeTab(page)).toHaveText('GitHub');
+    await expect(tabs(page)).toHaveCount(3);
+    await expect(message(page)).toContainText('already on GitHub');
+  });
+
+  test('marks the keys whose sites are open', async ({ page }) => {
+    await visit(page);
+    const openDot = (letter: string) => key(page, letter).locator('.open');
+    await expect(openDot('G')).toBeVisible();
+    await expect(openDot('M')).toBeHidden();
+    await key(page, 'M').click();
+    await expect(openDot('M')).toBeVisible();
+  });
+
   test('ignores a real Alt key press', async ({ page }) => {
     await visit(page);
     await page.keyboard.press('Alt+M');
     await expect(tabs(page)).toHaveCount(3);
     await expect(activeTab(page)).toHaveText('Field Notes');
   });
+});
+
+test('answers the all-sites install warning next to the CTA', async ({ page }) => {
+  await visit(page);
+  await page.getByRole('link', { name: 'Here’s why, and what it never does' }).click();
+  await expect(page.locator('#permissions')).toBeInViewport();
+  await expect(page.locator('#permissions')).toContainText('All sites');
 });
 
 test.describe('Copy the link', () => {
