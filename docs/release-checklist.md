@@ -2,18 +2,17 @@
 
 The checks a major or minor release can run (product spec §14, "Manual QA"; which ones, below). Each one says what it protects, when it runs, how to run it and what passes. Some are automated and only need their result read. The rest are done by hand.
 
-**When a check runs.** There are three points:
+**When a check runs.** There are two points:
 
 - **RC**: on the release candidate, before the real tag. The candidate is a `v<version>-rc.N` tag on `main`. Its dry-run prerelease (see `docs/publishing.md`, "Releasing") holds the zip, and the zip is what gets checked. The real `v<version>` tag goes on the same commit. If the code changes after a candidate, that's `rc.N+1`: re-run the checks the change touches, plus #9 and the automated suite.
 - **After publish**: on the author's own install, once the Store has served the update.
-- **After 4.0.1**: only for the 4.0 release, once the no-op 4.0.1 is live.
 
 | # | Check | When | How |
 |---|---|---|---|
 | 1 | Real Store update 1.6 → 4.0 | After publish | By hand |
 | 2 | No re-consent | RC (automated), after publish (by hand) | `e2e/manifest.spec.ts`; local CRX test when it fails |
 | 3 | Welcome on the update from 1.x | RC (automated), after publish (by hand) | `e2e/v1-update.spec.ts` |
-| 4 | Alt+S bound after 4.0.1 | After 4.0.1 | By hand |
+| 4 | Retired (Alt+S after 4.0.1) | — | — |
 | 5 | ⌥S on restricted pages opens Options | RC | By hand |
 | 6 | Windows: Alt after a Peek | RC | By hand, on Windows only |
 | 7 | macOS: no dead-key leftover | RC | By hand |
@@ -24,7 +23,7 @@ The checks a major or minor release can run (product spec §14, "Manual QA"; whi
 **Which checks a release runs.**
 
 - #1, #3 (by hand) and #8 run only for a release that changes the v1 migration or the storage schema.
-- #4 was for 4.0.1 only.
+- #4 is retired.
 - #2's Store part (by hand) runs only when the manifest changed. Its automated part, the warnings test in `e2e/manifest.spec.ts`, runs with every suite.
 - #3's e2e (`e2e/v1-update.spec.ts`) always runs as part of the suite.
 - #5, #6, #7, #9 and #10 run at RC for every release.
@@ -114,7 +113,7 @@ Optional pre-check: `chrome.management.getPermissionWarningsByManifest` on the t
    - **Inspect views** shows a service-worker link and there's no **Errors** button. "(inactive)" alone is fine: an idle MV3 worker stops after about 30 seconds, and clicking the link wakes it.
 
    Under **Details**, write down the permission list after the update.
-8. **Migration look (observation only).** Open SpeedLink's Options and note whether the 1.6 shortcuts are there and where S went. This doesn't affect the verdict. Problems go to the v1 migration work. ⌥S (Alt+S) left unbound after this update is expected (4.0.1 fixes it).
+8. **Migration look (observation only).** Open SpeedLink's Options and note whether the 1.6 shortcuts are there and where S went. This doesn't affect the verdict. Problems go to the v1 migration work. ⌥S (Alt+S) left unbound after this update is expected (product spec §5.3).
 9. **Control.** Upload the control zip and click **Update**. Chromium must disable the extension and ask to approve the history permission: the card shows the control's version with the toggle off, and the toolbar shows **Action Required**. Write down what it shows.
 
 ### Verdict
@@ -137,18 +136,9 @@ Add the result to the backlog item: date, Chromium version (`chrome://version`),
 
 **Pass.** One welcome tab opens, and only one.
 
-## 4. Alt+S is bound after 4.0.1
+## 4. Retired: Alt+S bound after 4.0.1
 
-**What it protects.** An update from v1 leaves both commands unbound, so ⌥S does nothing on restricted pages and in the omnibox (product spec §5.3). The no-op 4.0.1 is the attempt to make Chrome assign the suggested Alt+S.
-
-**When.** After 4.0.1 is published, on the author's install. 4.0 release only.
-
-**How.**
-1. Update to 4.0.1 (**Update** on `chrome://extensions`).
-2. Open `chrome://extensions/shortcuts` and find SpeedLink's overlay command.
-3. Open Options.
-
-**Pass.** The command shows Alt+S, and the Options line "Set ⌥S for pages where SpeedLink can't run" is gone. If Chrome leaves it unbound, the release still passes (accepted in the release plan): the Options line stays as the fallback, and the record says so.
+4.0.1, the no-op meant to make Chrome assign the suggested Alt+S, was cancelled and 4.1.0 went out instead. Whether Chrome bound the key wasn't recorded. The "Set ⌥S" line on Options (product spec §5.3) is the fallback.
 
 ## 5. ⌥S on restricted pages opens Options
 
@@ -217,17 +207,17 @@ Without `SPEEDLINK_EXTENSION`, it builds and runs on `.output/chrome-mv3`. It is
 
 ## 10. Visual pass
 
-**What it protects.** A release that restyles surfaces can break a token in one theme, clip a label or lose contrast, and no unit or e2e test sees it. Each surface is looked at once, in light and in dark, against its canvas board.
+**What it protects.** A release that restyles surfaces can break a token, clip a label or lose contrast, and no unit or e2e test sees it. Each surface is looked at once against its canvas board.
 
 **When.** RC, on the candidate loaded unpacked in a separate Chrome profile (see "Getting the candidate"). Windows half: without a Windows machine or VM it is marked **unverified**, with the same explicit per-release acceptance as #6 (who, the date). Mitigation: the "Alt" labels were checked on the listing captures, and the platform-labels helper is unit-tested.
 
-**How.** Switch the OS between light and dark and go through every surface in both:
+**How.** Go through every surface (the extension has a light theme only):
 1. **Options**: Keyboard (assigned, open-now and free keys; selected key); first run (empty keymap); a narrow window (compact keys, then the sideways scroll); the key editor dialog; List.
 2. **Popup**: the key picker with chips; Show keyboard (mini keyboard); the key card; the launcher on a restricted page.
 3. **Peek** and the **pinned overlay** on an ordinary site.
 4. **Toasts** (saved, free key, Undo) and the **welcome** page.
 
-**Pass.** Every surface, in both themes, matches its canvas board, has nothing clipped, and has no unreadable contrast.
+**Pass.** Every surface matches its canvas board, has nothing clipped, and has no unreadable contrast.
 
 ## Record template
 

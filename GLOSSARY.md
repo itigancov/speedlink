@@ -13,7 +13,7 @@ The single, fixed modifier ⌥ Option (Alt on other platforms) held together wit
 _Avoid_: shift option, modifier setting
 
 **Reserved key**:
-A key that can never hold a shortcut because SpeedLink itself uses it. In 4.0 that is `S`, so 35 keys are assignable.
+A key that can never hold a shortcut because SpeedLink itself uses it. That is `S`, so 35 keys are assignable.
 
 **Free key**:
 An assignable key that holds no shortcut.
