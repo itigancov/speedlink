@@ -250,7 +250,7 @@ Eight hues (`tile-red`, `tile-amber`, `tile-blue`, `tile-teal`, `tile-slate`, `t
 - **Label** (500, 11px / 16px, `text-2xs`; 10px / 14px `text-3xs` for monograms on compact keys): key name lines, toast chips, legend text.
 
 ### Landing page sizes
-Beyond the scale above, the landing page uses 14px (notes, small CTA), 15px (nav, FAQ and trust text), 17px (feature copy, card and FAQ titles), 19px (hero sub) and 20px (keycap labels, demo title).
+Beyond the scale above, the landing page uses 14px (notes, small CTA), 15px (nav, FAQ and trust text), 17px (feature copy, card and FAQ titles), 19px (hero sub) and 20px (keycap labels, demo title); the demo's tab strip drops to 12px on phones.
 
 ### Named Rules
 **The One Family Rule.** Inter is the only typeface, always self-hosted (never Google Fonts, never loaded from another origin). Hierarchy comes from size, weight and tracking.
@@ -261,7 +261,7 @@ Beyond the scale above, the landing page uses 14px (notes, small CTA), 15px (nav
 
 Extension pages use the stock Tailwind 4px spacing scale. The Options keymap is a literal keyboard: `KeyboardGrid` with no modifier row, row stagger 0/28/46/74px at lg, 0/20/34/54 compact, 0/10/16/26 sm, in keyboard order `1–0`, `Q–P`, `A–L`, `Z–M`. Step cards sit in a container-query grid (one column, three from `@2xl`). The HUD overlay is a centred panel, max `4xl` wide and ¾ of the viewport high, 160px from the top, with a 4-column tile grid.
 
-The landing page uses a 1200px container with 40px gutters (16px on phones), flex-wrap rows rather than a fixed grid, and a generous 96px vertical rhythm between sections (64px on phones). Sequence: hero with the try-it demo; Peek at full width (heading and copy side by side, the frame under); Assign as an alternating row; Keymap at full width; trust panel; FAQ ("Before you install", which also lists the open modes); closing CTA. The chord is always written "⌥ (Alt)", never a bare ⌥. No eyebrow labels over headings. One breakpoint at 640px handles phones.
+The landing page uses a 1200px container with 40px gutters (16px on phones), flex-wrap rows rather than a fixed grid, and a generous 96px vertical rhythm between sections (64px on phones). Sequence, in story order: hero with the try-it demo (the press); Assign as an alternating row (the setup, where "How it works" lands); Peek at full width (heading and copy side by side, the frame under); Keymap at full width, on the keyboard alone; trust panel; FAQ ("Before you install", which also lists the open modes); closing CTA. The chord is always written "⌥ (Alt)", never a bare ⌥. No eyebrow labels over headings. One breakpoint at 640px handles phones.
 
 **The Real-Size Rule.** A clean frame (1280×800, 1×) is never shown shrunk until its UI is unreadable. The landing page shows a crop of the frame (`.media.crop` with `--x --y --w --h` in frame pixels) at most at its native width, with tighter crops on phones.
 
@@ -283,7 +283,7 @@ Mostly flat, with tonal layering: Desk Grey canvas, white cards with a hairline 
 
 ## Shapes
 
-Soft rounded rectangles throughout, scaled to the object: `sm` 6px for monograms, Kbd and small chips; `md` 8px for buttons and inputs; `lg` 10px for monograms at 32–40px, inputs and the brand mark; `key` 12px for keycaps; `xl` 14px for toasts and media insets; `2xl` 20px for cards, the overlay panel and media frames. The landing page adds 22px (media and demo frames, 8px padding around a 14px inset) and 28px (the closing band). Nested radii step down (a 20px frame with 8px padding holds a 14px image). Borders are 1px hairlines; 2px dashed borders mark targets (the "Start here" key, a drop target). Circles appear only as the open dot.
+Soft rounded rectangles throughout, scaled to the object: `sm` 6px for monograms, Kbd and small chips; `md` 8px for buttons and inputs; `lg` 10px for monograms at 32–40px, inputs and the brand mark; `key` 12px for keycaps; `xl` 14px for toasts and media insets; `2xl` 20px for cards, the overlay panel and media frames. The landing page adds 22px (media and demo frames, 8px padding around a 14px inset; 14px around a 10px inset on phones), 28px (the closing band) and 2px on the 8px tiles in the demo keycaps' name lines. Nested radii step down (a 20px frame with 8px padding holds a 14px image). Borders are 1px hairlines; 2px dashed borders mark targets (the "Start here" key, a drop target). Circles appear only as the open dot.
 
 ## Components
 
@@ -307,7 +307,10 @@ A square tile with one bold white letter (first letter of the name, else of the 
 - **Outline / Ghost / Secondary:** hover fills with Pale Key Tint.
 - **Inverse, Warning-outline, Destructive-outline, Destructive-ghost:** for toasts, conflict alerts, and Remove/Clear.
 - **Focus:** 3px `ring/50` ring. Disabled: 50% opacity.
-- **Landing CTA:** 52px tall, 12px radius, 16px/600, with the 2px Key Edge Blue edge; presses to `scale(0.97)` with `cubic-bezier(0.23, 1, 0.32, 1)`. Hovering or focusing the closing CTA presses the ⌥ (Alt) + G keycaps beside it: both sink onto their edges (none under reduced motion).
+- **Landing CTA:** 52px tall, 12px radius, 16px/600, with the 2px Key Edge Blue edge; presses to `scale(0.97)` with `cubic-bezier(0.23, 1, 0.32, 1)`. Hovering or focusing the closing CTA presses the ⌥ (Alt) + G keycaps beside it: both sink onto their edges (none under reduced motion). Where extensions can't be installed (`(pointer: coarse), (max-width: 640px)`), the same button copies the Store link instead ("Copy link for your computer", full width on phones) and Add to Chrome steps back to a text link.
+
+- **Demo keycaps (landing):** the try-it keys (G, N, M, C: none of them one of Chrome's own Alt shortcuts) lift 1px with a `primary/40`-style accent border on hover and sink on a click or a real key press; before the first press, G wears the 2px dashed target border. The held ⌥ (Alt) is sunk onto its edge and tinted Pale Key Tint, never greyed. ⌥ (Alt) and the four keys share one row; in a demo narrower than 380px the keys take the row and ⌥ (Alt) sits under them at full width. A footer row holds the open-dot legend, the Peek hint and Reset.
+- **Mini Peek (landing):** holding ⌥ (Alt) alone for 400 ms while the demo is on screen (or pressing and holding its keycap) floats the overlay's tiles for the four demo keys over the demo page: an "⌥ (Alt) held" chip, then one tile per key with a small keycap and the name, open sites on Success Tile with a Success Border. Any other key, a click or a scroll first cancels it; releasing ⌥ (Alt) closes it, and on Windows that keyup is consumed once it has shown.
 
 ### Kbd
 A 20px inline key chip: white, 1px `input` border with a 2px bottom border, 12px/500 Muted Ink. Used for ⌥, S, / and similar hints in running text.
