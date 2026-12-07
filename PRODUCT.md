@@ -24,7 +24,7 @@ Surfaces: the in-page HUD (Peek, pinned overlay, page toasts), the toolbar Popup
 
 - **One key = one site.** ⌥ + key is a fixed, memorable chord, recalled by motor memory, not searched for.
 - **Smart switch.** Jumps to a tab already showing the site instead of opening a duplicate; opens one only when none does.
-- **Private by design.** No network requests, no analytics, no data collected; keymap lives in Chrome sync storage. Open source.
+- **Private by design.** No network requests, no analytics, no data collected; keymap lives in Chrome sync storage. Source is public on GitHub.
 - **Light.** One function done well, not a whole-browser keyboard takeover like Vimium.
 
 ## Operating Context
@@ -46,6 +46,7 @@ Surfaces: the in-page HUD (Peek, pinned overlay, page toasts), the toolbar Popup
 
 ## Brand Commitments
 
+- The repo has no license: say "Source on GitHub", never "open source".
 - Name: **SpeedLink**. Tagline: "Put your sites on keys."
 - Voice: plain, short, second person, concrete ("Hold ⌥ (Alt) and press a key…"). Wording follows the glossary.
 - Logo mark: the `Brand` lightning-bolt mark; extension icons are drawn from it by `pnpm listing`.
