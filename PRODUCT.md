@@ -24,7 +24,7 @@ Surfaces: the in-page HUD (Peek, pinned overlay, page toasts), the toolbar Popup
 
 - **One key = one site.** ⌥ + key is a fixed, memorable chord, recalled by motor memory, not searched for.
 - **Smart switch.** Jumps to a tab already showing the site instead of opening a duplicate; opens one only when none does.
-- **Private by design.** No network requests, no analytics, no data collected; keymap lives in Chrome sync storage. Source is public on GitHub.
+- **Private by design.** No network requests, no analytics, no data collected; keymap lives in Chrome sync storage. Source is public on GitHub. This is about the extension: the website counts visits with Cloudflare Web Analytics.
 - **Light.** One function done well, not a whole-browser keyboard takeover like Vimium.
 
 ## Operating Context
