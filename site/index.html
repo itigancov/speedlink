@@ -26,7 +26,7 @@
     <meta name="twitter:description" content="Put your sites on keys. Hold ⌥ (Alt) and press a key to open a site or jump to its tab." />
     <meta name="twitter:image" content="https://itigancov.github.io/speedlink/media/social-card.png" />
     <style>
-      /* Inter, copied from public/fonts/ (OFL.txt beside it). Nothing on this page loads from another site. */
+      /* Inter, copied from public/fonts/ (OFL.txt beside it). The page loads nothing from another site except the analytics script. */
       @font-face {
         font-family: "SpeedLink Inter";
         font-style: normal;
@@ -396,7 +396,7 @@
         </section>
 
         <section class="trust" aria-label="Why trust it">
-          <p><b>Private by design</b>Your keymap stays in your browser and syncs only through Chrome’s own sync. No data collected, no analytics. <a href="privacy/">Privacy policy</a></p>
+          <p><b>Private by design</b>Your keymap stays in your browser and syncs only through Chrome’s own sync. The extension collects no data and has no analytics. <a href="privacy/">Privacy policy</a></p>
           <p><b>Public code</b>Read the code or file an issue. <a href="https://github.com/itigancov/speedlink">Source on GitHub</a></p>
           <p><b>Coming from SpeedLink 1?</b>Your keys come over on update. Nothing to set up again.</p>
         </section>
@@ -578,5 +578,6 @@
         }, 2000);
       });
     </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7521a24da6e64111825450c5960b92a0"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>

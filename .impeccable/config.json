@@ -21,6 +21,13 @@
         "files": ["site/privacy/index.html"],
         "createdAt": "2026-12-07T08:35:39.123Z",
         "reason": "agent triage: false positive, the flagged .mark holds only the logo SVG and its unrendered <title>, no visible text"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "files": ["site/privacy/index.html"],
+        "createdAt": "2026-12-07T09:26:02.969Z",
+        "reason": "agent: pre-existing system monospace fallback for <code> API names (since 73a3686), not a brand font"
       }
     ]
   }

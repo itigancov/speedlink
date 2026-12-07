@@ -1,5 +1,5 @@
 // Guards the landing page in `site/` (items 24 and 38): its links, the privacy promise that it loads nothing from
-// anywhere else, that its images, font and icon load, the hero's try-it demo (scripted Smart switch), "Copy the link"
+// anywhere else but the analytics script, that its images, font and icon load, the hero's try-it demo (scripted Smart switch), "Copy the link"
 // on a phone, and that its font and icon are the current copies. The page is served at its real Pages URL from disk;
 // no extension is involved. Look, layout and copy wording are the author's review, not this spec's.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -12,6 +12,7 @@ const PAGES = 'https://itigancov.github.io/speedlink/';
 const STORE_ITEM = 'https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe';
 const ISSUES = 'https://github.com/itigancov/speedlink/issues';
 const REPO = 'https://github.com/itigancov/speedlink';
+const ANALYTICS = 'https://static.cloudflareinsights.com/beacon.min.js';
 
 interface Visit {
   /** Requests for anything outside `site/`: they fail, and the test fails on them. */
@@ -70,9 +71,9 @@ test('links the privacy policy, Support on GitHub Issues and the source', async 
   expect(new Set(await hrefs(page, 'Source on GitHub'))).toEqual(new Set([REPO]));
 });
 
-test('requests nothing from outside site/', async ({ page }) => {
+test('requests nothing from outside site/ but the analytics script', async ({ page }) => {
   const { outside } = await visit(page);
-  expect(outside).toEqual([]);
+  expect(outside).toEqual([ANALYTICS]);
 });
 
 test('every image, font and icon it references is in site/ and loads', async ({ page }) => {
