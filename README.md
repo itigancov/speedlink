@@ -1,10 +1,14 @@
-# SpeedLink 4.0
+# SpeedLink
 
 Chrome extension: hold ⌥ (Alt) and press a key to open or switch to that key's page.
+
+[Chrome Web Store](https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe) · [Website](https://itigancov.github.io/speedlink/) · [Privacy policy](https://itigancov.github.io/speedlink/privacy/) · [Issues](https://github.com/itigancov/speedlink/issues)
 
 ![Holding Alt shows Peek; Alt+G switches to the open GitHub tab, Alt+M opens Gmail in a new tab](docs/media/demo.gif)
 
 Requirements live in [`docs/product-spec.md`](docs/product-spec.md), terms in [`GLOSSARY.md`](GLOSSARY.md), and contributor and agent conventions in [`AGENTS.md`](AGENTS.md).
+
+Needs the Node version in `.nvmrc` and the pnpm version in `packageManager`.
 
 ```sh
 pnpm install

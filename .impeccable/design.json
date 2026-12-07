@@ -509,7 +509,7 @@
       "**Do** draw any key, shortcut or chord with the keycap shape and its solid bottom edge, at one of the five KeyCap sizes.",
       "**Do** represent every site as a Monogram tile coloured by `tileHue`; take the hue from the domain function, never pick one by hand.",
       "**Do** snap every value to `src/assets/tokens.css` and the Tailwind scale; merge classes with `cn` from `@/lib/cn`.",
-      "**Do** keep HUD UI inline and self-contained in its shadow root: our own `div role=\"dialog\"`, cmdk inline, `PageToast`.",
+      "**Do** keep HUD UI inline and self-contained in its shadow root: our own `div role=\"dialog\"`, a plain inline filter input, `PageToast`.",
       "**Do** show ⌥ / Alt through the platform-labels helper, and on the landing page as \"⌥ (Alt)\".",
       "**Do** use real captures of the build (`site/media/`, `store/`) for product imagery."
     ],

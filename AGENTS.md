@@ -1,4 +1,4 @@
-# SpeedLink 4.0
+# SpeedLink
 
 Chrome extension (MV3) built with WXT + React 19 + TypeScript + Tailwind v4 + shadcn/ui. Product requirements: `docs/product-spec.md`.
 
@@ -21,11 +21,15 @@ Done means `check`, `test` and `e2e` all pass. A `pre-push` hook (`.githooks/`, 
 ```
 src/entrypoints/   background/, hud.content/ (the page content script), popup/, options/, welcome/ (unlisted page),
                    gallery/ (dev-only: every shared piece in every state; dropped from builds)
-src/domain/        pure TS: keys, key-grid, shortcut, link, tab-match, keymap-ops, fitting-keys, open-plan, assign-plan, edit-plan, assign-picker, keydown, restricted, search, migrations, welcome
-src/platform/      everything touching chrome.*: stores, tabs (open executor), open-key, assign-page (assign with undo), edit-shortcut (key card edits), write-with-undo, options-tab, badge, injection (sendToTab), key-capture, commands, messaging, platform-labels, hud-font, i18n, welcome-tab
-src/components/ui/ stock shadcn;  src/components/: shared custom (KeyCap, KeyboardGrid, Monogram, Brand)
-src/lib/cn.ts (the class merger, taught our font sizes)  src/hooks/  src/assets/ (tokens.css, theme.css for pages, hud.css for the HUD)  src/locales/en.yml
-public/icon/       extension icons;  public/fonts/  Inter woff2 + OFL.txt (see README)
+src/domain/        pure TS: keymap rules, plans and state machines
+src/platform/      everything touching chrome.*: stores, executors of domain plans, messaging, platform labels
+src/components/    ui/ stock shadcn; the rest is shared custom UI
+src/lib/cn.ts      the class merger, taught our font sizes
+src/hooks/         src/assets/ (tokens.css, theme.css for pages, hud.css for the HUD)         src/locales/en.yml
+public/            icon/ extension icons; fonts/ Inter woff2 + OFL.txt (see README)
+site/              landing page and privacy policy, published to GitHub Pages as they are
+store/             listing texts and images
+listing/, live/    what `pnpm listing` and `pnpm smoke:live` run
 e2e/               Playwright specs, harness (extension.ts), fixture-pages/ and fixture-v1/ (the shipped 1.6 build, for the update spec)
 ```
 
@@ -37,9 +41,11 @@ Use the terms in `GLOSSARY.md` (it wins over every other doc). Decisions with la
 
 ## UI rules
 
+The design system as built is described in `DESIGN.md`, the product context in `PRODUCT.md`.
+
 - Add shadcn components with `pnpm dlx shadcn@4.23.0 add <name>`. Merge classes with `cn` from `@/lib/cn`, never from the `cn` package: the stock one reads `text-ui` as a colour and drops the colour class beside it. Add variants in place with `cva` in the component file.
 - Style only with tokens from `src/assets/tokens.css` and the Tailwind scale; snap to the nearest token (arbitrary values like `w-[37px]` are off-limits).
-- The HUD (`hud.content`) lives in a Shadow DOM on arbitrary pages, so it uses only inline, non-modal UI: our own `div role="dialog"`, cmdk `Command` inline, a custom `PageToast`. Sonner, Radix portals/dialogs/popovers and focus traps are out: Sonner crashes the content script at `document_start`, and portals and focus traps escape the shadow root or fight the host page's focus (product spec §12.3).
+- The HUD (`hud.content`) lives in a Shadow DOM on arbitrary pages, so it uses only inline, non-modal UI: our own `div role="dialog"`, a plain inline filter `input`, a custom `PageToast`. Sonner, Radix portals/dialogs/popovers and focus traps are out: Sonner crashes the content script at `document_start`, and portals and focus traps escape the shadow root or fight the host page's focus (product spec §12.3).
 
 ## Strings
 

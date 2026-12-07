@@ -1,9 +1,9 @@
-# SpeedLink 4.0: product spec
+# SpeedLink: product spec
 
-This is the product reference for the 4.0 rebuild. It consolidates every decision made on the rebuild map (`~/.scratch/speedlink/rebuild/map.md`) and states them as requirements. It is an **input**, not an implementation plan: each backlog item gets its own grilling, implementation plan and per-item spec (to-spec), and that per-item spec reads the sections of this file it needs. Since the repo skeleton (backlog item 01) this file lives in the repo as `docs/product-spec.md` and is canonical; `GLOSSARY.md` is at the repo root.
+This is the product reference for SpeedLink as it ships today. It started as the input to the 4.0 rebuild, consolidating every decision made on the rebuild map (`~/.scratch/speedlink/rebuild/map.md`), and is kept current: a change in behaviour updates its section here. It is canonical for requirements, and not an implementation plan: each backlog item gets its own grilling, implementation plan and per-item spec (to-spec), and that per-item spec reads the sections of this file it needs. `GLOSSARY.md` is at the repo root.
 
 - Names follow [GLOSSARY.md](../GLOSSARY.md). Where this spec and the glossary disagree on a term, the glossary wins.
-- The visual and behavioral source of truth is the design canvas (5 boards: Options · Keymap, Popup · Assign this page, Hold ⌥ · Cheat-sheet overlay, User flows, Behaviors & key states); it is catalogued in rebuild map: research/design-inventory.md. Where the canvas and this spec disagree, this spec wins: it records cuts and fixes made after the canvas (for example 35 keys, not 36).
+- The visual and behavioral source of truth is the design canvas (5 boards: Options · Keymap, Popup · Assign this page, Hold ⌥ · Cheat-sheet overlay, User flows, Behaviors & key states); it is catalogued in rebuild map: research/design-inventory.md. Where the canvas and this spec disagree, this spec wins: it records cuts and fixes made after the canvas (for example 35 keys, not 36). The design system as built is described in [DESIGN.md](../DESIGN.md).
 - Each section names its source tickets as `↳ rebuild map: …`. They are plain-text paths under `~/.scratch/speedlink/rebuild/`, outside this repo.
 - "⌥" below means ⌥ Option on macOS and Alt elsewhere (§4.7).
 
@@ -11,9 +11,9 @@ This is the product reference for the 4.0 rebuild. It consolidates every decisio
 
 ## 1. Scope
 
-4.0 ships **exactly what the design shows**, minus the cuts below. It is an update to the existing Chrome Web Store item `kddkenmaadibebdpekhfibihfpealhbe` (v1.6 today), Chrome only, English only (all strings go through `chrome.i18n`), light theme only.
+SpeedLink ships as an update to the existing Chrome Web Store item `kddkenmaadibebdpekhfibihfpealhbe` (the v1 line ended at 1.6): Chrome only, English only (all strings go through `chrome.i18n`), and the extension has a light theme only (the landing and privacy pages follow the system theme).
 
-Cut from 4.0: Profiles, Defaults (a global default open mode), Import & export, Excluded sites, the Settings page, the usage-suggestion card, Top Sites starter keys in onboarding, dark mode and the theme setting, the Options left nav, cloud accounts and Firebase, the new-tab override, the side panel, devtools panels, and Firefox/Safari/Edge builds. Profiles and Import & export are 4.1 candidates.
+Out of scope: Profiles, Defaults (a global default open mode), Import & export, Excluded sites, the Settings page, the usage-suggestion card, Top Sites starter keys in onboarding, dark mode and the theme setting, the Options left nav, cloud accounts and Firebase, the new-tab override, the side panel, devtools panels, and Firefox/Safari/Edge builds. Profiles and Import & export are future candidates.
 ↳ rebuild map: issues/05-domain-model.md (domain model), map.md Out of scope
 
 ---
@@ -191,7 +191,7 @@ UI (overlay, toasts) renders in the **top frame only**. A sub-frame sends `openK
 - The handler checks the tab's URL first. On the Options tab itself it sets `#search` in the tab's hash (a hash change, so nothing reloads and a draft survives), and Options focuses the keymap search (§8.9). A URL restricted by §4.6 (non-http(s), the NTP, the Web Store) **opens Options on the keymap** at once, focusing an existing Options tab; so does the welcome page. Otherwise it sends the toggle through `sendToTab` (§4.5, injecting into a tab from before install or update); `restricted` (the PDF viewer) → Options, `failed` (e.g. mid-navigation) → nothing.
 - With focus in the omnibox the overlay still shows on the page, and the search takes focus as soon as the page does.
 - `_execute_action` (popup) has **no suggested key**.
-- An update from v1 leaves both commands unbound. Mitigation: Options shows the quiet line "Set ⌥S for pages where SpeedLink can't run", linking to `chrome://extensions/shortcuts`, while `commands.getAll()` reports no binding. A no-op 4.0.1 then assigns Alt+S (§14).
+- An update from v1 leaves both commands unbound. Mitigation: Options shows the quiet line "Set ⌥S for pages where SpeedLink can't run", linking to `chrome://extensions/shortcuts`, while `commands.getAll()` reports no binding.
 
 ### 5.4 Content
 - **Dialog**: wide (`max-w-4xl`) and low on the page (`pt-40`), `p-6`, rounded, with a slightly darker scrim and a shadow.
@@ -478,29 +478,11 @@ The "Set ⌥S" line, per §5.3.
 ## 11. Architecture
 
 ### 11.1 Stack and repo
-- New private repo `itigancov/speedlink` at `~/personal/speedlink`. v1's `itigancov/SpeedLink` stays as an archive.
+- Repo `itigancov/speedlink` (public) at `~/personal/speedlink`. v1's code stays in `itigancov/speedlink_v1.0` (private, archived).
 - Single package: WXT (`srcDir: 'src'`) + React 19 + TypeScript + Tailwind v4 (`@tailwindcss/vite`) + shadcn/ui, pnpm.
 - Node is pinned via `engines` + `.nvmrc`, pnpm via `packageManager`.
-- 3.0 is the source of **logic** only: domain modules are ported test-first, and no 3.0 UI is copied.
-
-```
-src/
-  entrypoints/
-    background/        index.ts + handlers/ (open, commands, install, relay, badge)
-    hud.content/       index.tsx (sync key guard + mount) + overlay/, toast/
-    popup/  options/  welcome/
-  domain/              pure TS: keys, shortcut, link, tab-match, keymap-ops,
-                       fitting-keys, open-plan, search, migrations
-  platform/            everything touching chrome.*: keymap-store, undo-store, tabs,
-                       injection, commands, messaging, platform-labels, i18n
-  components/ui/       stock shadcn (+ cva variants in place)
-  components/          shared custom: KeyCap, KeyboardGrid, Monogram
-  hooks/               useKeymap, usePlatform, …
-  assets/              theme.css, fonts/
-  locales/             en.yml (@wxt-dev/i18n source; generates _locales + typed keys)
-public/icon/           16/32/48/128 PNGs (v1's icons until item 20)
-e2e/                   Playwright specs + fixture pages
-```
+- 3.0 was the source of **logic** only: domain modules were ported test-first, and no 3.0 UI was copied.
+- The folder layout is in `AGENTS.md`, "Layout and the boundary".
 
 ### 11.2 Boundary
 - `src/domain/` imports nothing from `chrome`, `#imports`, `wxt/*`, React or `platform/`. A Biome `noRestrictedImports` rule enforces this.
@@ -529,7 +511,7 @@ One typed protocol in `platform/messaging.ts` on `@webext-core/messaging`. No ad
 - Biome 2 for lint + format (a11y, hooks, restricted imports).
 - TS `strict` + `noUncheckedIndexedAccess`; types checked via `wxt prepare && tsc --noEmit`.
 - i18n via `@wxt-dev/i18n`.
-- Scripts: `dev`, `build`, `zip`, `check`, `test`, `e2e`, `format`.
+- Scripts are listed in `AGENTS.md`, "Commands".
 - Unit tests are colocated (Vitest). Domain tests use no fakes; `platform/` tests use `WxtVitest` + `fakeBrowser`.
 - **e2e**: Playwright, full Chromium (`channel: 'chromium'`), local fixture pages via `webServer`. The extension ID comes from the service-worker URL. Content-script exceptions are caught via CDP `Runtime.exceptionThrown`.
 - e2e flows:
@@ -546,7 +528,7 @@ One typed protocol in `platform/messaging.ts` on `@webext-core/messaging`. No ad
 1. The commands.
 2. The layout and the boundary rule.
 3. Where the domain language lives: `GLOSSARY.md`, `docs/adr/`, `docs/product-spec.md`.
-4. UI rules: shadcn via `pnpm dlx shadcn add`, `cva` variants in place, no arbitrary Tailwind values, tokens only from `theme.css`, and no Sonner, Radix portals or focus traps in the HUD (with the reason).
+4. UI rules: shadcn via `pnpm dlx shadcn@<exact version> add`, `cva` variants in place, no arbitrary Tailwind values, tokens only from `tokens.css`, and no Sonner, Radix portals or focus traps in the HUD (with the reason).
 5. Every user-facing string goes through i18n, every trigger string through the platform helper.
 6. TDD from the behavior list.
 7. Messages only through `platform/messaging.ts`.
@@ -558,7 +540,7 @@ One typed protocol in `platform/messaging.ts` on `@webext-core/messaging`. No ad
 ## 12. UI: theme and components
 
 ### 12.1 Theme
-One `theme.css` is shared by Options, Popup, Welcome and the HUD. In the shadow root, WXT rewrites `:root` → `:host`. Light only.
+The tokens live in `src/assets/tokens.css`, shared by every surface: `theme.css` brings them to Options, Popup and Welcome, `hud.css` to the HUD. In the shadow root, WXT rewrites `:root` → `:host`. Light only.
 
 **shadcn variables** (set directly to the canvas hex values)
 - `background` #F3F4F7 · `foreground` #1A1C1E · `card`/`popover` #FFFFFF
@@ -590,14 +572,13 @@ Key-state colors live inside `KeyCap`.
 
 ### 12.2 Components
 **Stock shadcn**, with `cva` variants added in place
-- `Button` + `inverse`, `warning-outline`, `destructive-outline`, `size="icon"` + `Tooltip`
+- `Button` + `inverse`, `warning-outline`, `destructive-ghost`, `destructive-outline`, `size="icon"` + `Tooltip`
 - `Badge` + `highlight`, `accent`
 - `Alert` + `warning`
 - `Kbd` (2 px bottom border)
-- `Input`, `Label`/`Field`, `InputGroup`, `ToggleGroup`, `RadioGroup` choice cards, `Checkbox`, `Select`, `Card`, `Table`, `Tooltip`
-- `Sonner`, on extension pages only
+- `Input`, `Label`/`Field`, `InputGroup`, `ToggleGroup`, `Checkbox`, `Select`, `Collapsible`, `Dialog`, `Table`, `Tooltip`
 - `Sidebar` is not used.
-- `cn` comes from the `cn` npm package (shadcn's registry imports it; there is no `lib/utils`). `shadcn init` fails on WXT, so `components.json` and tsconfig `paths` are hand-written.
+- `cn` is imported from `@/lib/cn`, which teaches the `cn` npm package our font sizes (there is no `lib/utils`). `shadcn init` fails on WXT, so `components.json` and tsconfig `paths` are hand-written.
 
 **Custom**
 - `KeyCap`: `size` lg 76×64 / compact 56×52 / xl 44 / md 40 / sm 28×26 × `state` free / assigned / selected / drop-target / reserved / taken / picked / start / plain, plus an `open` flag and the `shortcut` it holds.
@@ -614,7 +595,7 @@ Key-state colors live inside `KeyCap`.
 - In `onMount`: the container gets `z-index: 2147483647` (WXT's `zIndex` option is a no-op) and `pointer-events: none`; only the open overlay and the toast region get `pointer-events: auto`.
 - A synchronous capture-phase key guard on `window` stops events whose `composedPath()` contains our host.
 - **No Sonner** (it crashes the content script at `document_start`), **no Radix portals, dialogs, popovers or focus traps**.
-- The overlay is our own non-modal `div role="dialog"` + scrim, with cmdk `Command` inline for the filter. `OverlayTile` is built on KeyCap md; `PageToast` is custom.
+- The overlay is our own non-modal `div role="dialog"` + scrim, with a plain inline `input` for the filter. `OverlayTile` is built on KeyCap md; `PageToast` is custom.
 ↳ rebuild map: issues/08-theme-and-components.md (theme and components), issues/12-hud-shadow-dom-spike.md (HUD spike)
 
 ---
@@ -635,17 +616,19 @@ Key-state colors live inside `KeyCap`.
 ## 14. Release
 
 **Versions**
-- 4.0.0, then a no-op **4.0.1** (version bump only, built together) to bind Alt+S.
-- 4.0.1 is submitted once 4.0.0 is published and confirmed on the author's install.
-- **4.2.0**: the redesign, a minor release without a migration. The manifest changes only in its version (§13); the listing texts and images are updated (below).
+- **4.0.0**: the rebuild, replacing 1.6.
+- **4.0.1**, a no-op meant to bind Alt+S, was cancelled; 4.1.0 went out instead.
+- **4.1.0**: ⌥+key on Options and welcome, and the popup as a launcher on restricted pages.
+- **4.1.1**: tab match defaults to "This page" (schema 2, §3.2).
+- **4.2.0**: the redesign, a minor release without a migration. The manifest changed only in its version (§13); the listing texts and images were updated (below).
 
 **Permission check**
-- Before publishing: a local CRX → CRX update (packed 1.6, then 4.0.0, one `.pem`).
+- When the manifest changes, before publishing: a local CRX → CRX update from packed 1.6 to the candidate, one `.pem` (release checklist #2).
 - The extension must stay enabled with no prompt.
 
 **Rollout**
 - Partial rollout is unavailable (<10k users). Use **deferred publish** at 100%: submit for review, then publish by hand.
-- Safety net: CWS **Rollback** to 1.6. Migration leaves `speedlink` untouched, so 1.6 resumes as before.
+- Safety net: CWS **Rollback** to the previous version. Migration leaves v1's `speedlink` untouched.
 
 **Publishing**
 - `release.yml`, triggered by a `v*` tag: check/test/build/e2e → `wxt zip` → GitHub Release with the zip → `wxt submit` (CWS API v2 via `CHROME_API_VERSION=v2`, submit for review, **no auto-publish**: deferred publish is `CHROME_PUBLISH_TYPE=STAGED_PUBLISH`).
@@ -653,24 +636,24 @@ Key-state colors live inside `KeyCap`.
 - Prerequisite: a Google Cloud project + a service account linked to the CWS developer account. Fallback: a manual zip upload. Where everything lives, the dry run, key rotation and the fallback: `docs/publishing.md`.
 
 **Listing**
-- New English summary and description, worded from the glossary.
+- English summary and description, worded from the glossary.
 - Five captioned screenshots at 1280×800, drawn by `pnpm listing` from the real build on a demo keymap and a neutral backdrop page, each with a big headline and a short sub: Hero, Smart switch, Peek, Assign, Keymap.
   - Hero and Smart switch are templates drawn from the real components (keycaps, overlay tiles, monograms): the ⌥ / Alt + G chord over six tiles, open sites green; one tab strip before and after ⌥ / Alt + G, the same tabs with GitHub in front.
   - Peek, Assign and Keymap are a caption over a clean frame: a real capture (the Peek with ⌥ held, the popup under the toolbar icon, the key editor open on a key) in a template browser mock that is plainly not Chrome. Captures read "Alt" (Windows); captions say "⌥ / Alt" or "⌥ (Alt)". The landing page reuses the clean frames without captions.
 - A small promo tile 440×280 ("Put your sites on keys." with the ⌥ / Alt + G chord), a marquee 1400×560 (the headline, the sub and six tiles, G highlighted) and the landing page's social card 1200×630 in the marquee style, drawn by the same command. The saved-toast and pinned-overlay shots are dropped; the demo loop only feeds the README's GIF. The Store assets and every listing text live in `store/` (`listing.md`).
 - Privacy tab: single purpose; justifications for `tabs`, `scripting`, `storage` and `<all_urls>`; data "not collected".
-- The landing page, `site/index.html` on GitHub Pages (the listing's Homepage URL): one static page, its styles and a small script inline, local Inter, nothing loaded from another site, light and dark. Its hero is a live try-it demo of Smart switch on the demo keymap (click a key: an open site's tab comes to the front, a closed one opens in a new tab, a key on the tab you're on says so; keys whose sites are open carry the green open dot; Reset), a line under the CTA that answers Chrome's all-sites install warning by linking the FAQ's permissions answer, "On your phone? Copy the link" for visitors who can't install, and a Chrome-only note for desktop browsers that aren't Chromium. A line under the demo keys says a real ⌥ (Alt) press on the page goes to Chrome until SpeedLink is installed. Below it: Peek and Keymap at full width with Assign between them, each on a crop of its clean frame shown near its real size; a trust panel; an FAQ ("Before you install") answered from §1, §2, §4.2, §4.3 and §13, the four open modes among its answers; and a closing "Put your first site on a key." with Free · Open source · No data collected, the line for SpeedLink 1 users, and Add to Chrome. The chord is written "⌥ (Alt)" everywhere on the page. No rating or user-count line. Its media are the clean frames and the social card.
-- A short privacy policy page, `site/privacy/index.html`, published on GitHub Pages at `https://itigancov.github.io/speedlink/privacy/`. Support and the policy's contact are GitHub Issues; no email is published.
+- The landing page, `site/index.html` on GitHub Pages (the listing's Homepage URL): one static page, its styles and a small script inline, local Inter, nothing loaded from another site, light and dark. Its hero is a live try-it demo of Smart switch on the demo keymap (click a key: an open site's tab comes to the front, a closed one opens in a new tab, a key on the tab you're on says so; keys whose sites are open carry the green open dot; Reset), a line under the CTA that answers Chrome's all-sites install warning by linking the FAQ's permissions answer, "On your phone? Copy the link" for visitors who can't install, and a Chrome-only note for desktop browsers that aren't Chromium. A line under the demo keys says a real ⌥ (Alt) press on the page goes to Chrome until SpeedLink is installed. Below it: Peek and Keymap at full width with Assign between them, each on a crop of its clean frame shown near its real size; a trust panel; an FAQ ("Before you install") answered from §1, §2, §4.2, §4.3 and §13, the four open modes among its answers; and a closing "Put your first site on a key." with Free · Source on GitHub · No data collected, the line for SpeedLink 1 users, and Add to Chrome. The chord is written "⌥ (Alt)" everywhere on the page. No rating or user-count line. Its media are the clean frames and the social card.
+- A short privacy policy page, `site/privacy/index.html`, published on GitHub Pages at `https://itigancov.github.io/speedlink/privacy/`. Support and the policy's contact are GitHub Issues; the repo and the site carry no email address (the Store page shows the publisher's contact email itself).
 
-**Manual QA** (`docs/release-checklist.md`; which checks a release runs: #1, #3 by hand and #8 only when it changes the v1 migration or the storage schema, #4 was 4.0.1 only, #2's Store part only when the manifest changed, the rest at RC. For 4.2.0: #2 (automated), #5, #6, #7, #9, #10)
+**Manual QA** (`docs/release-checklist.md`; which checks a release runs: #1, #3 by hand and #8 only when it changes the v1 migration or the storage schema, #4 is retired, #2's Store part only when the manifest changed, the rest at RC. For 4.2.0: #2 (automated), #5, #6, #7, #9, #10)
 1. Real Store update 1.6 → 4.0: keymap migrated, S moved, `speedlink` untouched, report in the service-worker console.
 2. No re-consent (local CRX test and Store update).
 3. The welcome page opens on the update from 1.x.
-4. Alt+S is bound after 4.0.1 and the Options hint disappears.
+4. Retired (was: Alt+S bound after 4.0.1).
 5. ⌥S on restricted pages opens Options.
 6. Windows: ⋮ is not focused after a Peek; a bare Alt tap stays native. Needs Windows; otherwise it is marked unverified and the risk is accepted explicitly.
 7. macOS: no dead-key leftover after a suppressed ⌥E.
 8. Second device: late-arriving sync data, and the migration catches up.
 9. Smoke test of all 4 open modes on live sites.
-10. Visual pass: every redesigned surface (Options keyboard, first run, narrow window, key editor dialog and List; Popup picker, Show keyboard, key card and launcher; Peek and the pinned overlay; toasts and welcome) in light and dark, matching its canvas board, nothing clipped, no unreadable contrast. The Windows half needs Windows; otherwise it is marked unverified and the risk is accepted explicitly, as in #6.
+10. Visual pass: every redesigned surface (Options keyboard, first run, narrow window, key editor dialog and List; Popup picker, Show keyboard, key card and launcher; Peek and the pinned overlay; toasts and welcome) matching its canvas board, nothing clipped, no unreadable contrast. The Windows half needs Windows; otherwise it is marked unverified and the risk is accepted explicitly, as in #6.
 ↳ rebuild map: issues/10-release-plan.md (release plan)

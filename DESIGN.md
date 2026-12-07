@@ -326,7 +326,7 @@ A 20px inline key chip: white, 1px `input` border with a 2px bottom border, 12px
 A dark pill (Inverse, 14px radius, `shadow-lg`) at the HUD's toast region: a key chip (white/15 for free and errors, blue for saved, green for switched), the site's monogram, a truncated 13px message, an Inverse Link action ("Undo") and an optional ×. It never takes focus.
 
 ### Overlay (Peek and pinned)
-A non-modal `div role="dialog"`: a white 20px-radius panel, 24px padding, `shadow-lg`, over a 40% graphite scrim. Pinned mode adds a 40px filter input; below sits a 4-column grid of overlay tiles (an md keycap, the name, the link) and a legend line with the open swatch.
+A non-modal `div role="dialog"`: a white 20px-radius panel, 24px padding, `shadow-lg`, over a 40% graphite scrim. Pinned mode adds a 40px filter input; below sits a 4-column grid of overlay tiles (an md keycap, the name over what the key will do, the monogram) and a legend line with the open swatch.
 
 ### Navigation (landing page)
 Brand mark + "SpeedLink" (18px/700) left, 15px/500 Graphite links right at 44px touch height, the small CTA at the end. On phones the links wrap to a full-width row and the nav CTA hides.
@@ -337,7 +337,7 @@ Brand mark + "SpeedLink" (18px/700) left, 15px/500 Graphite links right at 44px 
 - **Do** draw any key, shortcut or chord with the keycap shape and its solid bottom edge, at one of the five KeyCap sizes.
 - **Do** represent every site as a Monogram tile coloured by `tileHue`; take the hue from the domain function, never pick one by hand.
 - **Do** snap every value to `src/assets/tokens.css` and the Tailwind scale; merge classes with `cn` from `@/lib/cn`.
-- **Do** keep HUD UI inline and self-contained in its shadow root: our own `div role="dialog"`, cmdk inline, `PageToast`.
+- **Do** keep HUD UI inline and self-contained in its shadow root: our own `div role="dialog"`, a plain inline filter input, `PageToast`.
 - **Do** show ⌥ / Alt through the platform-labels helper, and on the landing page as "⌥ (Alt)".
 - **Do** use real captures of the build (`site/media/`, `store/`) for product imagery.
 

@@ -1,6 +1,6 @@
 # Web Store listing texts
 
-Every text the Developer Dashboard asks for, ready to paste (items 22 and 39 do the pasting). Images: `01`–`05` are the screenshots (1280×800), `promo-tile.png` the small promo tile (440×280) and `marquee.png` the marquee (1400×560). `pnpm listing` redraws them and the extension icons from the build; the texts are edited here, by hand.
+Every text the Developer Dashboard asks for, ready to paste. Images: `01`–`05` are the screenshots (1280×800), `promo-tile.png` the small promo tile (440×280) and `marquee.png` the marquee (1400×560). `pnpm listing` redraws them and the extension icons from the build; the texts are edited here, by hand.
 
 ## Store listing tab
 
@@ -54,7 +54,7 @@ Productivity. English.
 | Homepage | https://itigancov.github.io/speedlink/ |
 | Store item | https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe |
 
-The Store item URL is not a Dashboard field: it is where the landing page's "Add to Chrome" buttons go. There is no contact email: Support and the policy's contact are GitHub Issues.
+The Store item URL is not a Dashboard field: it is where the landing page's "Add to Chrome" buttons go. Support and the policy's contact are GitHub Issues. The publisher contact email is set in the Dashboard only and is not recorded here.
 
 ## Privacy tab
 
