@@ -28,6 +28,20 @@
         "files": ["site/privacy/index.html"],
         "createdAt": "2026-12-07T09:26:02.969Z",
         "reason": "agent: pre-existing system monospace fallback for <code> API names (since 73a3686), not a brand font"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": ["site/index.html"],
+        "createdAt": "2026-12-07T14:17:37.864Z",
+        "reason": "agent triage: demo tab strip (.strip) mimics a browser tab strip, tabs sit flush on its bottom edge by design"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": ["site/index.html"],
+        "createdAt": "2026-12-07T14:17:37.882Z",
+        "reason": "agent triage: demo frame + browser-window inset, documented in DESIGN.md (22px frame, 8px padding, 14px inset); Assessment B also judged it a false positive"
       }
     ]
   }
