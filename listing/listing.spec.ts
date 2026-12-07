@@ -278,23 +278,39 @@ test('draws the icons, the promo tile, the marquee, the five shots, the clean fr
   await popup.close();
   const assign = await cleanFrame('popup', { tabs, pagePng: page, popupPng: popupCard });
 
-  // The Keymap frame: Options on Y with its key editor open, in the mock as the active tab.
+  // The Keymap frames: Options in the mock as the active tab. The landing page's is the keyboard alone, nothing over
+  // it; Shot5's has the key editor open on Y, for its "Choose how each link opens", and stays out of site/.
+  const optionsFrame = async (page: Page): Promise<MockFrame> => ({
+    tabs: [
+      ...tabs.map((tab) => ({ ...tab, active: false })),
+      { title: 'SpeedLink Options', link: 'about:blank', active: true, extension: true },
+    ],
+    address: 'SpeedLink · Options',
+    pagePng: await capture(page),
+  });
   const options = await context.newPage();
   await options.setViewportSize(MOCK_PAGE);
+  await options.goto(`chrome-extension://${extensionId}/options.html`);
+  await expect(options.getByRole('heading', { level: 1, name: 'Keymap' })).toBeVisible();
+  await expect(options.getByRole('dialog')).toHaveCount(0);
+  await options.evaluate(() => document.fonts.ready);
+  await cleanFrame('keymap', await optionsFrame(options));
+
+  // A fresh load, so the page reads the #key= it opens the editor from.
+  await options.goto('about:blank');
   await options.goto(`chrome-extension://${extensionId}/options.html#key=Y`);
   const editor = options.getByRole('dialog', { name: 'Edit key' });
   await expect(editor).toBeVisible();
   await expect(editor.getByRole('heading', { level: 2 })).toHaveText('YouTube');
   await expect(editor.locator('[data-slot=editor-chip]')).toHaveText('Alt+Y');
   await options.evaluate(() => document.fonts.ready);
-  const keymap = await cleanFrame('keymap', {
-    tabs: [
-      ...tabs.map((tab) => ({ ...tab, active: false })),
-      { title: 'SpeedLink Options', link: 'about:blank', active: true, extension: true },
-    ],
-    address: 'SpeedLink · Options',
-    pagePng: await capture(options),
-  });
+  const editorWork = mkdtempSync(join(tmpdir(), 'speedlink-editor-'));
+  const keymap = await drawn(
+    browserFramePage(stylesheets, await optionsFrame(options)),
+    SCREENSHOT,
+    join(editorWork, 'frame-editor.png'),
+  );
+  rmSync(editorWork, { recursive: true, force: true });
   await options.close();
 
   // Shot3–5: the captions over the clean frames.

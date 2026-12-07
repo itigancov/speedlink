@@ -1,6 +1,6 @@
 // Guards the landing page in `site/` (items 24 and 38): its links, the privacy promise that it loads nothing from
-// anywhere else but the analytics script, that its images, font and icon load, the hero's try-it demo (scripted Smart switch), "Copy the link"
-// on a phone, and that its font and icon are the current copies. The page is served at its real Pages URL from disk;
+// anywhere else but the analytics script, that its images, font and icon load, the hero's try-it demo (scripted Smart switch, by click or by key, and its mini Peek), "Copy link
+// for your computer" on a phone, and that its font and icon are the current copies. The page is served at its real Pages URL from disk;
 // no extension is involved. Look, layout and copy wording are the author's review, not this spec's.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
@@ -144,9 +144,9 @@ test.describe('the try-it demo', () => {
   const key = (page: Page, letter: string) =>
     demo(page).getByRole('button', { name: new RegExp(`^⌥ \\(Alt\\) ${letter}:`) });
 
-  test('starts on the article with GitHub and Figma open', async ({ page }) => {
+  test('starts on the article with GitHub and Notion open', async ({ page }) => {
     await visit(page);
-    await expect(tabs(page)).toHaveText(['Field Notes', 'GitHub', 'Figma']);
+    await expect(tabs(page)).toHaveText(['Field Notes', 'GitHub', 'Notion']);
     await expect(activeTab(page)).toHaveText('Field Notes');
     await expect(key(page, 'G')).toHaveAccessibleName('⌥ (Alt) G: GitHub, open now');
     await expect(key(page, 'M')).toHaveAccessibleName('⌥ (Alt) M: Gmail');
@@ -163,7 +163,7 @@ test.describe('the try-it demo', () => {
   test('a key whose site is not open opens it in a new tab', async ({ page }) => {
     await visit(page);
     await key(page, 'M').click();
-    await expect(tabs(page)).toHaveText(['Field Notes', 'GitHub', 'Figma', 'Gmail']);
+    await expect(tabs(page)).toHaveText(['Field Notes', 'GitHub', 'Notion', 'Gmail']);
     await expect(activeTab(page)).toHaveText('Gmail');
     await expect(message(page)).toContainText('opened in a new tab');
     await expect(key(page, 'M')).toHaveAccessibleName('⌥ (Alt) M: Gmail, open now');
@@ -174,9 +174,9 @@ test.describe('the try-it demo', () => {
     const start = await message(page).textContent();
     await key(page, 'M').click();
     await key(page, 'C').click();
-    await key(page, 'F').click();
+    await key(page, 'N').click();
     await demo(page).getByRole('button', { name: 'Reset' }).click();
-    await expect(tabs(page)).toHaveText(['Field Notes', 'GitHub', 'Figma']);
+    await expect(tabs(page)).toHaveText(['Field Notes', 'GitHub', 'Notion']);
     await expect(activeTab(page)).toHaveText('Field Notes');
     await expect(message(page)).toHaveText(start ?? '');
     await expect(key(page, 'M')).toHaveAccessibleName('⌥ (Alt) M: Gmail');
@@ -212,11 +212,97 @@ test.describe('the try-it demo', () => {
     await expect(openDot('M')).toBeVisible();
   });
 
-  test('ignores a real Alt key press', async ({ page }) => {
+  test('answers G, N, M and C pressed on the page, with or without ⌥ (Alt)', async ({ page }) => {
     await visit(page);
-    await page.keyboard.press('Alt+M');
+    await demo(page).scrollIntoViewIfNeeded();
+    await page.keyboard.press('KeyM');
+    await expect(activeTab(page)).toHaveText('Gmail');
+    await expect(tabs(page)).toHaveCount(4);
+    await page.keyboard.press('Alt+KeyG');
+    await expect(activeTab(page)).toHaveText('GitHub');
+    await expect(message(page)).toContainText('already open');
+  });
+
+  test('leaves a press SpeedLink already handled, and Ctrl or ⌘ combinations, to the browser', async ({ page }) => {
+    // SpeedLink's content script takes an assigned key on window in the capture phase and stops it there.
+    await page.addInitScript(() => {
+      window.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.altKey && event.code === 'KeyM') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true,
+      );
+    });
+    await visit(page);
+    await demo(page).scrollIntoViewIfNeeded();
+    await page.keyboard.press('Alt+KeyM');
+    await page.keyboard.press('Control+KeyC');
+    await page.keyboard.press('Meta+KeyF');
     await expect(tabs(page)).toHaveCount(3);
     await expect(activeTab(page)).toHaveText('Field Notes');
+  });
+
+  test('none of its keys is one of Chrome’s own Alt shortcuts', async ({ page }) => {
+    await visit(page);
+    // On Windows, Alt+F and Alt+E open Chrome's menu and Alt+D focuses the address bar.
+    for (const letter of ['F', 'E', 'D']) await expect(key(page, letter)).toHaveCount(0);
+  });
+
+  test.describe('the mini Peek', () => {
+    const peek = (page: Page) => page.locator('#demo-peek');
+
+    test('shows the four keys after ⌥ (Alt) is held, open sites marked, until it is released', async ({ page }) => {
+      await visit(page);
+      await demo(page).scrollIntoViewIfNeeded();
+      await page.keyboard.down('Alt');
+      await expect(peek(page)).toBeVisible();
+      await expect(peek(page).locator('li')).toHaveText(['GGitHub', 'NNotion', 'MGmail', 'CCalendar']);
+      await expect(peek(page).locator('li.open')).toHaveText(['GGitHub', 'NNotion']);
+      await page.keyboard.up('Alt');
+      await expect(peek(page)).toBeHidden();
+    });
+
+    test('a quick ⌥ (Alt) + key presses the key and never shows it', async ({ page }) => {
+      await visit(page);
+      await demo(page).scrollIntoViewIfNeeded();
+      await page.keyboard.press('Alt+KeyM');
+      await expect(activeTab(page)).toHaveText('Gmail');
+      await page.waitForTimeout(500);
+      await expect(peek(page)).toBeHidden();
+    });
+
+    test('a key pressed while it shows opens that site and closes it', async ({ page }) => {
+      await visit(page);
+      await demo(page).scrollIntoViewIfNeeded();
+      await page.keyboard.down('Alt');
+      await expect(peek(page)).toBeVisible();
+      await page.keyboard.press('KeyC');
+      await expect(activeTab(page)).toHaveText('Calendar');
+      await expect(peek(page)).toBeHidden();
+      await page.keyboard.up('Alt');
+    });
+
+    test('shows while the ⌥ (Alt) keycap is pressed and held', async ({ page }) => {
+      await visit(page);
+      await page.locator('#demo-alt').hover();
+      await page.mouse.down();
+      await expect(peek(page)).toBeVisible();
+      await page.mouse.up();
+      await expect(peek(page)).toBeHidden();
+    });
+  });
+
+  test('ignores keys while the demo is scrolled away', async ({ page }) => {
+    await visit(page);
+    await page.locator('#faq').scrollIntoViewIfNeeded();
+    await expect(demo(page)).not.toBeInViewport();
+    await page.keyboard.press('KeyM');
+    await demo(page).scrollIntoViewIfNeeded();
+    await expect(tabs(page)).toHaveCount(3);
   });
 });
 
@@ -227,18 +313,36 @@ test('answers the all-sites install warning next to the CTA', async ({ page }) =
   await expect(page.locator('#permissions')).toContainText('All sites');
 });
 
-test.describe('Copy the link', () => {
-  const copyButton = (page: Page) => page.getByRole('button', { name: 'Copy the link' });
+test.describe('Copy link for your computer', () => {
+  const copyButtons = (page: Page) => page.getByRole('button', { name: 'Copy link for your computer' });
 
   test.describe('on a phone', () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
+    test('leads the hero and the closing band, in place of Add to Chrome', async ({ page }) => {
+      await visit(page);
+      await expect(copyButtons(page)).toHaveCount(2);
+      for (const button of await copyButtons(page).all()) await expect(button).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Add to Chrome' })).toHaveCount(0);
+      for (const href of await hrefs(page, 'Chrome Web Store page')) expect(href).toBe(STORE_ITEM);
+    });
+
     test('copies the Store item and says Copied', async ({ page, context }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: PAGES });
       await visit(page);
-      await copyButton(page).click();
+      await copyButtons(page).first().click();
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(STORE_ITEM);
       await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+    });
+
+    test('keeps its width when it says Copied', async ({ page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: PAGES });
+      await visit(page);
+      const before = (await copyButtons(page).last().boundingBox())?.width;
+      await copyButtons(page).last().click();
+      const copied = page.getByRole('button', { name: 'Copied' });
+      await expect(copied).toBeVisible();
+      expect((await copied.boundingBox())?.width).toBe(before);
     });
 
     test('shows the link as text when the clipboard refuses', async ({ page }) => {
@@ -246,14 +350,34 @@ test.describe('Copy the link', () => {
         Object.defineProperty(navigator, 'clipboard', { value: undefined });
       });
       await visit(page);
-      await copyButton(page).click();
+      await copyButtons(page).first().click();
       await expect(page.getByText(STORE_ITEM, { exact: true })).toBeVisible();
-      await expect(copyButton(page)).toHaveCount(0);
+      await expect(copyButtons(page)).toHaveCount(1);
+    });
+  });
+
+  test.describe('on a touch device with a share sheet', () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+    test('sends the Store item through the share sheet', async ({ page }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'share', {
+          value: async (data: ShareData) => {
+            (window as unknown as { shared: ShareData }).shared = data;
+          },
+        });
+      });
+      await visit(page);
+      const send = page.getByRole('button', { name: 'Send link to your computer' });
+      await expect(send).toHaveCount(2);
+      await send.first().click();
+      expect(await page.evaluate(() => (window as unknown as { shared?: ShareData }).shared?.url)).toBe(STORE_ITEM);
     });
   });
 
   test('is hidden on a desktop', async ({ page }) => {
     await visit(page);
+    await expect(copyButtons(page)).toHaveCount(0);
     await expect(page.getByText('On your phone?')).toBeHidden();
   });
 });

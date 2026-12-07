@@ -41,7 +41,7 @@ Surfaces: the in-page HUD (Peek, pinned overlay, page toasts), the toolbar Popup
 - Each shortcut is drawn as a Monogram tile coloured by a hash of its site (8 hues, pinned by tests); no favicons anywhere.
 - Permissions are fixed (`storage`, `tabs`, `scripting`, `<all_urls>`); any new install warning over v1 is a release blocker.
 - Chrome only, English only (every string in `src/locales/en.yml`). Edge/Brave/Arc may work but are untested.
-- Landing page: one static HTML file, inline styles and script, local Inter, nothing loaded from another site, light and dark.
+- Landing page: one static HTML file, inline styles and script, local Inter, nothing loaded from another site but Cloudflare Web Analytics, light and dark.
 - Out of scope (cut): Profiles, Import & export, excluded sites, settings page, new-tab override, side panel, other browsers. Profiles and Import & export are future candidates.
 
 ## Brand Commitments

@@ -59,6 +59,9 @@
         --link: #0050cc;
         --link-hover: #003a99;
         --success: #1f9d55;
+        --success-foreground: #17763f;
+        --success-tile: #f2faf5;
+        --success-border: #bfe3cc;
         --media-shadow: 0 1px 2px rgba(26, 28, 30, 0.06), 0 32px 64px -24px rgba(26, 28, 30, 0.28);
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         /* Monogram tiles: --tile-* in src/assets/tokens.css, the same in every theme. */
@@ -94,6 +97,9 @@
           --link: #8fb6ff;
           --link-hover: #b8d0ff;
           --success: #3fb974;
+          --success-foreground: #6fd39a;
+          --success-tile: #15261c;
+          --success-border: #245238;
           --media-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.7);
         }
       }
@@ -107,7 +113,7 @@
         -webkit-font-smoothing: antialiased;
       }
       a { color: var(--link); transition: color 150ms ease; }
-      a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
       @media (hover: hover) and (pointer: fine) { a:hover { color: var(--link-hover); } }
       h1, h2, h3 { text-wrap: balance; }
       p { text-wrap: pretty; }
@@ -132,13 +138,17 @@
          --x, --y, --w, --h: the crop in frame pixels. Percent margins resolve against the crop's width. */
       .media.crop { width: 100%; max-width: calc(var(--w) * 1px + 18px); }
       .crop.peek { --x: 192; --y: 252; --w: 896; --h: 348; }
-      .crop.popup { --x: 660; --y: 0; --w: 620; --h: 480; }
-      .crop.keymap { --x: 112; --y: 168; --w: 1056; --h: 556; }
+      .crop.popup { --x: 888; --y: 0; --w: 392; --h: 480; }
+      .crop.keymap { --x: 88; --y: 176; --w: 1104; --h: 520; }
       .crop .view { aspect-ratio: var(--w) / var(--h); overflow: hidden; border-radius: 14px; }
       .crop .view img { width: calc(1280 / var(--w) * 100%); max-width: none; margin-left: calc(var(--x) / var(--w) * -100%); margin-top: calc(var(--y) / var(--w) * -100%); border-radius: 0; }
+      /* The popup's crop starts at its left edge; the last pixels of the page beside it fade out. */
+      .crop.popup .view { mask-image: linear-gradient(to right, transparent, #000 12px); }
       /* Peek is cropped to its panel, so the frame shows a tab-strip grey around it: the panel floats as it does over a page. */
       .media.crop.peek { max-width: calc(var(--w) * 1px + 34px); padding: 16px; background: var(--tabstrip); }
       .crop.peek .view { border-radius: 20px; }
+      /* The frames are light-theme captures: dimmed a little in the dark so they don't glare off the page. */
+      @media (prefers-color-scheme: dark) { .media img { filter: brightness(0.86); } }
       h2 { margin: 0; font-size: 36px; line-height: 42px; font-weight: 700; letter-spacing: -0.03em; }
       ::selection { background: var(--accent); color: var(--accent-foreground); }
 
@@ -150,21 +160,34 @@
       @media (hover: hover) and (pointer: fine) { .nav nav a:hover { color: var(--link-hover); } }
 
       /* ── Hero ── */
-      .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; padding-top: 48px; padding-bottom: 96px; }
+      .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; padding-top: 48px; padding-bottom: 64px; }
       .hero .text { flex: 1 1 400px; display: flex; flex-direction: column; align-items: flex-start; }
       .hero h1 { margin: 0; font-size: 60px; line-height: 64px; font-weight: 700; letter-spacing: -0.035em; }
       .hero .sub { margin: 20px 0 0; font-size: 19px; line-height: 29px; color: var(--muted-foreground); }
       .hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 32px; }
-      /* "On your phone?": only where Chrome extensions can't be installed. */
-      .phone { display: none; margin: 16px 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
-      @media (pointer: coarse), (max-width: 640px) { .phone { display: block; } }
+      /* Where Chrome extensions can't be installed (a phone, a tablet), the CTA copies the Store link for a
+         computer instead, and Add to Chrome steps back to a text link in the "On your phone?" note. */
+      .btn.copy, .phone { display: none; }
+      .btn.copy { border: 0; font-family: inherit; cursor: pointer; }
+      .btn.copy svg { width: 18px; height: 18px; }
+      /* Both labels share one cell, so "Copied" never changes the button's width. */
+      .swap { display: grid; }
+      .swap > * { grid-area: 1 / 1; text-align: center; }
+      .swap > [hidden] { display: block; visibility: hidden; }
+      @media (pointer: coarse), (max-width: 640px) {
+        .btn.store { display: none; }
+        .btn.copy { display: inline-flex; }
+        .phone { display: block; }
+        /* The install warning is a question for the computer, where the FAQ answers it. */
+        .perm { display: none; }
+      }
+      .phone { margin: 16px 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+      .copied-url { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--foreground); word-break: break-all; user-select: all; -webkit-user-select: all; }
       /* The install warning, answered where the visitor decides. */
       .perm { margin: 20px 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
       /* Desktop browsers that can't install it (set from the script). */
       .browser { margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font-size: 14px; line-height: 20px; }
       .browser[hidden] { display: none; }
-      .linkish { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--link); text-decoration: underline; cursor: pointer; }
-      .phone .url { font-weight: 600; color: var(--foreground); word-break: break-all; user-select: all; -webkit-user-select: all; }
 
       /* ── Live demo: scripted Smart switch. No transitions inside it. ── */
       .demo { flex: 1 1 440px; min-width: 0; max-width: 600px; padding: 8px; border-radius: 22px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--media-shadow); }
@@ -173,14 +196,11 @@
       .strip li { flex: 1 1 0; min-width: 0; max-width: 150px; height: 34px; padding: 0 12px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--foreground-subtle); white-space: nowrap; overflow: hidden; }
       .strip li .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .strip li[aria-current] { background: var(--card); color: var(--foreground); font-weight: 600; }
-      /* The tab the last key landed on: green for an open tab switched to, blue for a new one. */
-      .strip li.switched { box-shadow: inset 0 2px 0 var(--success); }
-      .strip li.opened { box-shadow: inset 0 2px 0 var(--primary); }
-      .dot { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--hue); }
+      .dot { flex: none; background: var(--hue); }
       /* A tab's icon: its site's monogram, a white first letter on the tile, as in the frames' tab strip. */
-      .strip .dot { display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
+      .strip .dot { display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 6px; color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
       .strip .dot::before { content: attr(data-letter); }
-      .viewport { height: 124px; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 20px; text-align: center; }
+      .viewport { container: peek / inline-size; position: relative; height: 124px; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 20px; text-align: center; }
       .viewport .title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
       /* What the last key did, as the page toast's chip says it. */
       .outcome { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; line-height: 16px; font-weight: 600; background: var(--muted); color: var(--muted-foreground); border: 1px solid var(--border); }
@@ -189,15 +209,32 @@
       .outcome.switched::before { content: ""; width: 7px; height: 7px; border-radius: 4px; background: var(--success); }
       .outcome.opened { background: var(--accent); color: var(--accent-foreground); border-color: var(--accent-border); }
       .viewport p { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
-      .controls { display: flex; flex-direction: column; gap: 12px; padding: 16px 12px 10px; }
+      /* The chord on one row (⌥ (Alt) + the four keys) wherever it fits; in a narrow demo the keys take the row and
+         ⌥ (Alt) sits under them at full width, as a keyboard's bottom row does. */
+      .controls { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; padding: 16px 12px 4px; }
       .controls .how-to { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
-      .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .keys { display: flex; align-items: center; gap: 10px; }
       .keys .plus { font-size: 20px; color: var(--muted-foreground); }
-      /* ⌥ Alt is drawn held down: sunk onto its edge, so it reads as the key you hold, not one to click. */
-      .keys .key.alt { font-size: 17px; background: var(--muted); color: var(--muted-foreground); box-shadow: none; transform: translateY(3px); }
-      .dkey { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 72px; height: 56px; padding: 0; border-radius: 12px; font: inherit; color: var(--foreground); background: var(--card); border: 1px solid var(--key-border); box-shadow: 0 3px 0 var(--key-border); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-      .dkey:active { transform: translateY(3px); box-shadow: 0 0 0 var(--key-border); }
-      .dkey.last:active { box-shadow: 0 0 0 var(--primary-edge), 0 0 0 5px var(--primary-ring); }
+      #demo-keys { display: flex; flex: 1 1 auto; min-width: 0; gap: 10px; }
+      /* ⌥ Alt is drawn held down: sunk onto its edge and tinted, so it reads as the key you hold, not a dead one.
+         Holding it (the real key, a mouse or a finger) shows the mini Peek. */
+      .keys .key.alt { flex: none; font-size: 17px; background: var(--accent); border-color: var(--accent-border); color: var(--accent-foreground); box-shadow: none; transform: translateY(3px); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+      .keys .key.alt.held { border-color: var(--primary); box-shadow: 0 0 0 5px var(--primary-ring); }
+      @container (max-width: 380px) {
+        .keys { flex-wrap: wrap; gap: 12px 8px; }
+        .keys .plus { display: none; }
+        #demo-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 8px; }
+        .keys .key.alt { order: 1; width: 100%; height: 44px; }
+        #demo-keys .dkey { max-width: none; }
+      }
+      .dkey { position: relative; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; max-width: 72px; height: 56px; padding: 0; border-radius: 12px; font: inherit; color: var(--foreground); background: var(--card); border: 1px solid var(--key-border); box-shadow: 0 3px 0 var(--key-border); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .dkey { transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), border-color 150ms ease; }
+      @media (hover: hover) and (pointer: fine) { .dkey:hover { border-color: var(--accent-border); transform: translateY(-1px); box-shadow: 0 4px 0 var(--key-border); } }
+      /* .down: a real key press, drawn as a click is. */
+      .dkey:active, .dkey.down { transform: translateY(3px); box-shadow: 0 0 0 var(--key-border); }
+      .dkey.last:active, .dkey.last.down { box-shadow: 0 0 0 var(--primary-edge), 0 0 0 5px var(--primary-ring); }
+      /* Before the first press, G says "start here" with the dashed border that marks a target. */
+      .dkey.hint { border: 2px dashed var(--primary); }
       /* Open now: the keycap's green dot, outside its top-right corner. */
       .dkey .open { position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 5px; background: var(--success); box-shadow: 0 0 0 2px var(--card); }
       .dkey b { font-size: 18px; line-height: 20px; font-weight: 700; }
@@ -205,8 +242,31 @@
       .dkey .dot { width: 8px; height: 8px; border-radius: 2px; }
       .dkey.last { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); box-shadow: 0 3px 0 var(--primary-edge), 0 0 0 5px var(--primary-ring); }
       .dkey.last .dot { box-shadow: 0 0 0 1px var(--primary-foreground); }
-      .real { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
-      .reset { margin-left: auto; height: 44px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--link); cursor: pointer; }
+      /* The legend for the keycaps' green dot (the same words as the Options legend), the Peek hint, and Reset. */
+      .foot { display: flex; align-items: center; gap: 4px 16px; }
+      .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+      .legend .is-open { display: flex; align-items: center; gap: 6px; }
+      .legend .is-open::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: var(--success); }
+      .tap { display: none; }
+      @media (pointer: coarse), (max-width: 640px) { .press { display: none; } .tap { display: inline; } }
+      .reset { flex: none; margin-left: auto; height: 44px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--link); cursor: pointer; }
+      /* The mini Peek: the overlay's tiles for the four demo keys, floating over the demo page as Peek floats over
+         a real one. Open sites are tinted green, as in the overlay. */
+      .mini-peek { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; background: rgba(26, 28, 30, 0.32); }
+      .mini-peek[hidden] { display: none; }
+      @media (prefers-color-scheme: dark) { .mini-peek { background: rgba(0, 0, 0, 0.5); } }
+      .peek-panel { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 8px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+      .peek-head { display: flex; align-items: center; gap: 8px; font-size: 11px; line-height: 16px; color: var(--muted-foreground); }
+      .peek-head .chip { padding: 2px 8px; border-radius: 6px; background: var(--accent); color: var(--accent-foreground); font-weight: 600; }
+      .peek-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+      .peek-tiles li { display: flex; align-items: center; gap: 8px; min-width: 0; height: 40px; padding: 0 8px; border-radius: 8px; background: var(--muted); border: 1px solid var(--border); font-size: 13px; line-height: 18px; font-weight: 600; }
+      .peek-tiles li.open { background: var(--success-tile); border-color: var(--success-border); color: var(--success-foreground); }
+      .peek-tiles .cap { display: flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: var(--card); border: 1px solid var(--key-border); box-shadow: 0 2px 0 var(--key-border); color: var(--foreground); font-size: 13px; font-weight: 600; }
+      .peek-tiles li .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      @container peek (max-width: 400px) {
+        .peek-tiles li { flex-direction: column; justify-content: center; gap: 2px; height: 56px; padding: 0 4px; font-size: 11px; line-height: 14px; }
+        .peek-tiles li .name { max-width: 100%; }
+      }
       .h-red { --hue: var(--tile-red); }
       .h-amber { --hue: var(--tile-amber); }
       .h-blue { --hue: var(--tile-blue); }
@@ -231,12 +291,15 @@
 
       .faq { display: flex; flex-wrap: wrap; gap: 24px 64px; }
       .faq h2 { flex: 1 1 260px; }
+      /* Beside the list (not above it), the heading stays in view down a long list. */
+      @media (min-width: 900px) { .faq h2 { position: sticky; top: 32px; align-self: flex-start; } }
       .faq .list { flex: 2 1 480px; display: flex; flex-direction: column; border-bottom: 1px solid var(--border); }
       .faq .item { padding: 20px 0; border-top: 1px solid var(--border); }
       .faq h3 { margin: 0 0 6px; font-size: 17px; line-height: 24px; font-weight: 600; }
       .faq p, .faq ul { margin: 0; max-width: 60ch; font-size: 15px; line-height: 23px; color: var(--muted-foreground); }
       .faq ul { padding-left: 20px; }
       .faq p + ul { margin-top: 6px; }
+      .faq p + p { margin-top: 6px; }
       .faq li { text-wrap: pretty; }
       .faq li + li { margin-top: 4px; }
       .faq .item:target h3 { color: var(--accent-foreground); }
@@ -278,7 +341,8 @@
       @media (prefers-reduced-motion: reduce) {
         .rise { animation-name: sl-fade; animation-duration: 300ms; animation-timing-function: ease; }
         .btn:active { transform: none; }
-        .closing .key { transition: none; }
+        .closing .key, .dkey { transition: none; }
+        .dkey:hover { transform: none; }
       }
 
       /* ── Phone ── */
@@ -287,25 +351,23 @@
         .nav { padding-top: 12px; padding-bottom: 12px; gap: 4px 20px; }
         .nav nav { margin-left: 0; order: 1; width: 100%; }
         .nav .btn { display: none; }
+        .cta .btn { width: 100%; }
         .hero { padding-top: 24px; padding-bottom: 64px; gap: 40px; }
         .hero h1 { font-size: 40px; line-height: 44px; letter-spacing: -0.03em; }
         .hero .sub { font-size: 17px; line-height: 26px; margin-top: 16px; }
         .hero .cta { margin-top: 28px; }
-        .demo { padding: 4px; border-radius: 16px; }
-        .window { border-radius: 12px; }
+        .demo { padding: 4px; border-radius: 14px; }
+        .window { border-radius: 10px; }
         .strip li { padding: 0 8px; gap: 6px; font-size: 12px; }
-        /* ⌥ Alt +, then Reset, on the first row; the four keys share the second. */
-        .controls > .keys { gap: 10px 8px; }
-        .controls > .keys .reset { order: 2; }
-        #demo-keys { order: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 8px; }
-        .dkey { width: auto; }
         h2 { font-size: 28px; line-height: 34px; }
         .rest { gap: 64px; padding-top: 64px; padding-bottom: 64px; }
         .feature.wide { gap: 24px; }
         /* Phone crops: tighter, so the UI stays near its real size. */
         .crop.peek { --x: 192; --y: 252; --w: 456; --h: 290; }
         .crop.popup { --x: 892; --y: 40; --w: 388; --h: 430; }
-        .crop.keymap { --x: 868; --y: 296; --w: 300; --h: 236; }
+        .crop.keymap { --x: 416; --y: 372; --w: 340; --h: 222; }
+        /* Rows are staggered, so any phone crop cuts a key at each end: fade the ends out instead. */
+        .crop.keymap .view { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
         .trust p { padding: 20px; }
         .ftext p { font-size: 16px; line-height: 25px; }
         .media { padding: 4px; border-radius: 14px; }
@@ -314,7 +376,7 @@
         .closing { flex-direction: column; align-items: stretch; gap: 20px; padding: 32px 20px; border-radius: 20px; }
         .closing .close-text { flex: none; }
         .feature.wide h2 { font-size: 28px; line-height: 34px; letter-spacing: -0.03em; }
-        .footer nav { margin-left: 0; flex-direction: column; gap: 0; }
+        .footer nav { width: 100%; margin-left: 0; gap: 0 20px; }
       }
     </style>
   </head>
@@ -327,7 +389,7 @@
         <a href="#faq">FAQ</a>
         <a href="https://github.com/itigancov/speedlink">GitHub</a>
       </nav>
-      <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe">Add to Chrome</a>
+      <a class="btn btn-sm store" href="https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe">Add to Chrome</a>
     </header>
 
     <main>
@@ -336,17 +398,21 @@
           <h1 id="h-hero" class="rise">Put your sites on keys.</h1>
           <p class="sub rise d1">Hold ⌥ (Alt) and press a key to open a site, or jump to the tab where it’s already open.</p>
           <div class="cta rise d2">
-            <a class="btn" href="https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe">Add to Chrome<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <a class="btn store" href="https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe">Add to Chrome<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <button type="button" class="btn copy" data-copy><span class="swap"><span class="idle">Copy link for your computer</span><span class="done" hidden>Copied</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg></button>
             <span class="note">Free · Source on GitHub</span>
           </div>
+          <p class="phone rise d2">On your phone? SpeedLink runs in Chrome on a computer. See its <a href="https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe">Chrome Web Store page</a>.</p>
           <p class="perm rise d2">Chrome will ask to let it run on all sites. <a href="#permissions">Here’s why, and what it never does</a>.</p>
           <p class="browser" id="browser-note" hidden>SpeedLink is a Chrome extension. Open this page in Chrome to add it.</p>
-          <p class="phone rise d2" id="phone">On your phone? <button type="button" class="linkish" id="copy-link">Copy the link</button> and open it in Chrome on your computer.<span class="sr-only" role="status" aria-live="polite" id="copy-status"></span></p>
+          <span class="sr-only" role="status" aria-live="polite" id="copy-status"></span>
         </div>
 
-        <!-- The try-it demo: Smart switch on the demo keymap of listing/demo.ts (G and F open, M and C closed, the
-             backdrop "Field Notes" in front), so it tells the same story as the Peek frame below. Clicks only: the page
-             has no keydown handler, so a real ⌥/Alt press is left to SpeedLink and the browser. -->
+        <!-- The try-it demo: Smart switch on the demo keymap of listing/demo.ts (G and N open, M and C closed, the
+             backdrop "Field Notes" in front), so it tells the same story as the Peek frame below. A click or a real
+             press of G, N, M or C (with or without ⌥/Alt) works it; a press SpeedLink already took never reaches it.
+             None of the four is one of Chrome's own Alt shortcuts (Alt+F and Alt+E open its menu on Windows).
+             Holding ⌥ (Alt), or pressing and holding its keycap, shows the mini Peek. -->
         <section class="demo rise d3" aria-label="Try it">
           <div class="window">
             <ul class="strip" aria-label="Open tabs" id="demo-tabs"></ul>
@@ -354,23 +420,39 @@
               <span class="outcome" id="demo-outcome" aria-hidden="true"></span>
               <span class="title" id="demo-title"></span>
               <p role="status" aria-live="polite" id="demo-message"></p>
+              <div class="mini-peek" id="demo-peek" aria-hidden="true" hidden>
+                <div class="peek-panel">
+                  <p class="peek-head"><span class="chip">⌥ (Alt) held</span>Press a key</p>
+                  <ul class="peek-tiles" id="demo-peek-tiles"></ul>
+                </div>
+              </div>
             </div>
           </div>
           <div class="controls">
-            <p class="how-to">Try it — click a key. In Chrome you’d hold ⌥ (Alt) and press it.</p>
+            <p class="how-to"><span class="press">Try it: press G, N, M or C, or click a key.</span><span class="tap">Try it: tap a key.</span></p>
             <div class="keys">
-              <span class="key alt" aria-hidden="true" title="Held down">⌥ (Alt)</span>
+              <span class="key alt" id="demo-alt" aria-hidden="true">⌥ (Alt)</span>
               <span class="plus" aria-hidden="true">+</span>
-              <span id="demo-keys" class="keys"></span>
+              <span id="demo-keys"></span>
+            </div>
+            <div class="foot">
+              <p class="legend"><span class="is-open">Open in a tab</span><span class="press">Hold ⌥ (Alt) to see your keys.</span><span class="tap">Touch and hold ⌥ (Alt) to see your keys.</span></p>
               <button type="button" class="reset" id="demo-reset">Reset</button>
             </div>
-            <p class="real">A real ⌥ (Alt) press on this page goes to Chrome, not the demo, until SpeedLink is installed.</p>
           </div>
         </section>
       </section>
 
       <div class="rest wrap" id="how">
         <!-- The clean frames, drawn by `pnpm listing` into site/media/, each shown as a crop near its real size. -->
+        <section class="feature rev" aria-labelledby="h-assign">
+          <figure class="media crop popup"><div class="view"><img src="media/frame-popup.png" width="1280" height="800" loading="lazy" alt="The SpeedLink popup under the toolbar icon, suggesting the free key Alt+O for the page that is open, with a Save to Alt+O button" /></div></figure>
+          <div class="ftext">
+            <h2 id="h-assign">Click the icon, press a key.</h2>
+            <p>That puts the page you’re on onto the key. SpeedLink suggests free keys that fit the site, and if the key is taken, offers to move the old link.</p>
+          </div>
+        </section>
+
         <section class="feature wide" aria-labelledby="h-peek">
           <div class="ftext">
             <h2 id="h-peek">Forgot a key?<br />Hold ⌥ (Alt) and peek.</h2>
@@ -379,25 +461,17 @@
           <figure class="media crop peek"><div class="view"><img src="media/frame-peek.png" width="1280" height="800" loading="lazy" alt="Peek over a web page with Alt held: eleven site tiles, with Figma, GitHub and Notion in green because they are open in other tabs" /></div></figure>
         </section>
 
-        <section class="feature rev" aria-labelledby="h-assign">
-          <figure class="media crop popup"><div class="view"><img src="media/frame-popup.png" width="1280" height="800" loading="lazy" alt="The SpeedLink popup under the toolbar icon, suggesting the free key Alt+O for the page that is open, with a Save to Alt+O button" /></div></figure>
-          <div class="ftext">
-            <h2 id="h-assign">Put a page on a key in one click.</h2>
-            <p>Open the page, click the toolbar icon, press a key. SpeedLink suggests free keys that fit the site, and if the key is taken, offers to move the old link.</p>
-          </div>
-        </section>
-
         <section class="feature wide" aria-labelledby="h-keymap">
           <div class="ftext">
-            <h2 id="h-keymap">Your keymap is a keyboard.</h2>
-            <p>Click a key to edit it right there, drag one key onto another to swap.</p>
+            <h2 id="h-keymap">See every key on your keyboard.</h2>
+            <p>The Options page shows your keymap: every key you’ve set, where it sits on your keyboard. Click a key to edit it right there, or drag one onto another to swap.</p>
           </div>
-          <figure class="media crop keymap"><div class="view"><img src="media/frame-keymap.png" width="1280" height="800" loading="lazy" alt="The Options page with the keymap as a keyboard and the editor open on Alt+Y, YouTube, set to open in a new tab" /></div></figure>
+          <figure class="media crop keymap"><div class="view"><img src="media/frame-keymap.png" width="1280" height="800" loading="lazy" alt="The Options page with the keymap drawn as a keyboard: each assigned key shows its site’s tile and name, and the legend under it" /></div></figure>
         </section>
 
         <section class="trust" aria-label="Why trust it">
           <p><b>Private by design</b>Your keymap stays in your browser and syncs only through Chrome’s own sync. The extension collects no data and has no analytics. <a href="privacy/">Privacy policy</a></p>
-          <p><b>Public code</b>Read the code or file an issue. <a href="https://github.com/itigancov/speedlink">Source on GitHub</a></p>
+          <p><b>Only ⌥ (Alt) and your keys</b>It reacts to ⌥ (Alt) and the key pressed with it, and never reads or changes your pages. Anyone can check the code. <a href="https://github.com/itigancov/speedlink">Source on GitHub</a></p>
           <p><b>Coming from SpeedLink 1?</b>Your keys come over on update. Nothing to set up again.</p>
         </section>
 
@@ -411,6 +485,7 @@
             <div class="item" id="permissions">
               <!-- Condensed from the permission justifications in store/listing.md (product spec §13). -->
               <h3>What permissions does it ask for, and why?</h3>
+              <p>In short: it notices ⌥ (Alt) and the key you press with it, and never reads or changes your pages.</p>
               <ul>
                 <li><b>Tabs:</b> to switch to a tab that already shows a key’s site, mark which sites are open, and fill in the page you assign. Read in memory only, never stored or sent.</li>
                 <li><b>Scripting:</b> so keys work at once in tabs that were open before you installed or updated, without reloading them.</li>
@@ -452,9 +527,10 @@
           <div class="combo" aria-hidden="true"><span class="key">⌥ (Alt)</span>+<span class="key on">G</span></div>
           <div class="close-text">
             <h2 id="h-closing">Put your first site on a key.</h2>
-            <p>Free · Source on GitHub · No data collected. Coming from SpeedLink 1? Your keys come over on update.</p>
+            <p>Free, and the extension collects no data. Coming from SpeedLink 1? Your keys come over on update.</p>
           </div>
-          <a class="btn" href="https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe">Add to Chrome<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <button type="button" class="btn copy" data-copy><span class="swap"><span class="idle">Copy link for your computer</span><span class="done" hidden>Copied</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg></button>
+          <a class="btn store" href="https://chromewebstore.google.com/detail/kddkenmaadibebdpekhfibihfpealhbe">Add to Chrome<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </section>
       </div>
     </main>
@@ -476,13 +552,13 @@
       // ── The try-it demo. Hues are what domain/shortcut tileHue gives each site's link (listing/demo.ts). ──
       const SITES = {
         G: { name: 'GitHub', hue: 'amber' },
-        F: { name: 'Figma', hue: 'slate' },
+        N: { name: 'Notion', hue: 'red' },
         M: { name: 'Gmail', hue: 'red' },
         C: { name: 'Calendar', hue: 'green' },
       };
       const BACKDROP = { id: 'notes', name: 'Field Notes', hue: 'blue' };
-      const START_TABS = ['notes', 'G', 'F'];
-      const START_MESSAGE = 'You’re reading Field Notes. GitHub and Figma are open in other tabs.';
+      const START_TABS = ['notes', 'G', 'N'];
+      const START_MESSAGE = 'You’re reading Field Notes. GitHub and Notion are open in other tabs.';
       const site = (id) => (id === BACKDROP.id ? BACKDROP : SITES[id]);
       let demo;
 
@@ -492,6 +568,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'dkey';
+        button.setAttribute('aria-keyshortcuts', `${key} Alt+${key}`);
         button.innerHTML = `<b>${key}</b><span><i class="dot h-${hue}"></i>${name}</span><i class="open" aria-hidden="true" hidden></i>`;
         button.addEventListener('click', () => press(key));
         keysEl.append(button);
@@ -505,7 +582,7 @@
         if (demo.active === key) {
           demo = { ...demo, last: key, outcome: 'here', message: `You’re already on ${name}. Smart switch leaves the tab as it is.` };
         } else if (demo.tabs.includes(key)) {
-          demo = { ...demo, active: key, last: key, outcome: 'switched', message: `${name} was already open — you jumped to its tab.` };
+          demo = { ...demo, active: key, last: key, outcome: 'switched', message: `${name} was already open — Smart switch jumped to its tab.` };
         } else {
           demo = { tabs: [...demo.tabs, key], active: key, last: key, outcome: 'opened', message: `${name} wasn’t open — it opened in a new tab.` };
         }
@@ -526,10 +603,7 @@
             const tab = document.createElement('li');
             tab.innerHTML = `<span class="dot h-${hue}" data-letter="${name[0]}" aria-hidden="true"></span><span class="name"></span>`;
             tab.lastChild.textContent = name;
-            if (id === demo.active) {
-              tab.setAttribute('aria-current', 'page');
-              if (demo.outcome === 'switched' || demo.outcome === 'opened') tab.classList.add(demo.outcome);
-            }
+            if (id === demo.active) tab.setAttribute('aria-current', 'page');
             return tab;
           }),
         );
@@ -542,12 +616,92 @@
           const open = demo.tabs.includes(key) ? ', open now' : '';
           button.setAttribute('aria-label', `⌥ (Alt) ${key}: ${SITES[key].name}${open}`);
           button.classList.toggle('last', key === demo.last);
+          button.classList.toggle('hint', demo.last === null && key === 'G');
           button.querySelector('.open').hidden = !open;
         }
+        renderPeek();
       }
+
+      // ── The mini Peek: as the overlay opens, after ⌥ (Alt) is held alone for 400 ms; any other key, a click, a
+      //    scroll or leaving the page first cancels it. On Windows, releasing Alt alone focuses Chrome's menu, so that
+      //    keyup is consumed, but only after the Peek was shown. ──
+      const peekEl = document.getElementById('demo-peek');
+      const altEl = document.getElementById('demo-alt');
+      let peekTimer;
+      let peekShown = false;
+
+      function renderPeek() {
+        document.getElementById('demo-peek-tiles').replaceChildren(
+          ...Object.entries(SITES).map(([key, { name }]) => {
+            const tile = document.createElement('li');
+            tile.classList.toggle('open', demo.tabs.includes(key));
+            tile.innerHTML = `<span class="cap">${key}</span><span class="name"></span>`;
+            tile.lastChild.textContent = name;
+            return tile;
+          }),
+        );
+      }
+      function showPeek() {
+        clearTimeout(peekTimer);
+        peekEl.hidden = false;
+        altEl.classList.add('held');
+        peekShown = true;
+      }
+      function hidePeek() {
+        clearTimeout(peekTimer);
+        peekEl.hidden = true;
+        altEl.classList.remove('held');
+      }
+
+      // Pressing and holding the keycap (a mouse or a finger) shows it for as long as it is held.
+      altEl.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        altEl.setPointerCapture(event.pointerId);
+        showPeek();
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) altEl.addEventListener(type, hidePeek);
+      altEl.addEventListener('contextmenu', (event) => event.preventDefault());
 
       document.getElementById('demo-reset').addEventListener('click', reset);
       reset();
+
+      // A real press of G, F, M or C works the demo while it is on screen, ⌥ (Alt) held or not. SpeedLink takes an
+      // assigned ⌥ (Alt) key on window in the capture phase and stops it, so that press never gets here; Ctrl and ⌘
+      // combinations stay the browser's.
+      const demoEl = document.querySelector('.demo');
+      /** At least half the demo on screen. */
+      const demoInView = () => {
+        const { top, bottom, height } = demoEl.getBoundingClientRect();
+        return Math.min(bottom, innerHeight) - Math.max(top, 0) >= height / 2;
+      };
+      const keyDown = new Map();
+      document.addEventListener('keydown', (event) => {
+        if (event.repeat) return;
+        clearTimeout(peekTimer);
+        if (event.defaultPrevented || event.isComposing || !demoInView()) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.code === 'AltLeft' || event.code === 'AltRight') {
+          peekTimer = setTimeout(showPeek, 400);
+          return;
+        }
+        const key = /^Key([A-Z])$/.exec(event.code)?.[1];
+        if (key === undefined || !(key in SITES)) return;
+        press(key);
+        hidePeek();
+        const button = keyButtons.find(([letter]) => letter === key)[1];
+        button.classList.add('down');
+        clearTimeout(keyDown.get(key));
+        keyDown.set(key, setTimeout(() => button.classList.remove('down'), 150));
+      });
+      document.addEventListener('keyup', (event) => {
+        if (event.key !== 'Alt') return;
+        hidePeek();
+        if (peekShown) event.preventDefault();
+        peekShown = false;
+      });
+      for (const type of ['mousedown', 'wheel']) addEventListener(type, () => clearTimeout(peekTimer), { passive: true });
+      addEventListener('blur', hidePeek);
+      document.addEventListener('visibilitychange', hidePeek);
 
       // ── Desktop browsers that can't install a Chrome extension: Chromium ones report their brands. ──
       const chromium = navigator.userAgentData?.brands?.some(({ brand }) => /Chromium|Google Chrome/.test(brand));
@@ -555,28 +709,45 @@
         document.getElementById('browser-note').hidden = false;
       }
 
-      // ── On your phone? Copy the link. Without a clipboard, the link is shown to select by hand. ──
-      const copy = document.getElementById('copy-link');
+      // ── Where it can't be installed: send the Store link to a computer. A touch device with a share sheet shares it
+      //    (mail, messages, AirDrop); otherwise it's copied, and without a clipboard the link is shown to select by
+      //    hand in the button's place. ──
+      const canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
       const copyStatus = document.getElementById('copy-status');
-      let revert;
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(STORE_ITEM);
-        } catch {
-          const url = document.createElement('span');
-          url.className = 'url';
-          url.textContent = STORE_ITEM;
-          copy.replaceWith(url);
-          return;
-        }
-        copy.textContent = 'Copied';
-        copyStatus.textContent = 'Copied';
-        clearTimeout(revert);
-        revert = setTimeout(() => {
-          copy.textContent = 'Copy the link';
-          copyStatus.textContent = '';
-        }, 2000);
-      });
+      for (const copy of document.querySelectorAll('[data-copy]')) {
+        const idle = copy.querySelector('.idle');
+        const done = copy.querySelector('.done');
+        if (canShare) idle.textContent = 'Send link to your computer';
+        let revert;
+        copy.addEventListener('click', async () => {
+          if (canShare) {
+            try {
+              await navigator.share({ title: 'SpeedLink', text: 'SpeedLink for Chrome: put your sites on keys.', url: STORE_ITEM });
+              return;
+            } catch (error) {
+              if (error.name === 'AbortError') return;
+            }
+          }
+          try {
+            await navigator.clipboard.writeText(STORE_ITEM);
+          } catch {
+            const url = document.createElement('span');
+            url.className = 'copied-url';
+            url.textContent = STORE_ITEM;
+            copy.replaceWith(url);
+            return;
+          }
+          idle.hidden = true;
+          done.hidden = false;
+          copyStatus.textContent = 'Copied. Open the link in Chrome on your computer.';
+          clearTimeout(revert);
+          revert = setTimeout(() => {
+            idle.hidden = false;
+            done.hidden = true;
+            copyStatus.textContent = '';
+          }, 2000);
+        });
+      }
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7521a24da6e64111825450c5960b92a0"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
